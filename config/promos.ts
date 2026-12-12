@@ -30,3 +30,5 @@ export const formatUkDate = (date: Date) => {
 export const INSTAGRAM_HANDLE = 'airola.uk';
 export const INSTAGRAM_URL = 'https://www.instagram.com/airola.uk/';
 export const INSTAGRAM_DM_URL = 'https://ig.me/m/airola.uk';
+// Google Business Profile, as a stable CID link (the maps.app.goo.gl share link resolves to this place).
+export const GOOGLE_BUSINESS_URL = 'https://www.google.com/maps?cid=422741872069117617';

@@ -3,7 +3,7 @@ import JsonLd from './JsonLd';
 import { SITE_URL, DEFAULT_OG_IMAGE, BUSINESS_ID } from '../config/routes';
 import { SERVICE_AREAS } from '../config/areas';
 import { TIER_NAMES, tierPrice } from '../config/pricing';
-import { INSTAGRAM_URL } from '../config/promos';
+import { INSTAGRAM_URL, GOOGLE_BUSINESS_URL } from '../config/promos';
 
 // Sitewide LocalBusiness, rendered on every page (so it is in each prerendered snapshot).
 // Areas, prices and profiles come from config, so they can't drift from the rest of the site.
@@ -44,7 +44,8 @@ export const LOCAL_BUSINESS_SCHEMA = {
       description: 'Everything in Standard plus dishwashing, fridge cleaned inside and out and microwave inside, essentials restocking, priority booking and pre-check-in double inspection. Price for 1 bedroom.',
     },
   ],
-  sameAs: [INSTAGRAM_URL],
+  hasMap: GOOGLE_BUSINESS_URL,
+  sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL],
 };
 
 const LocalBusinessSchema: React.FC = () => <JsonLd data={LOCAL_BUSINESS_SCHEMA} />;
