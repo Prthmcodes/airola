@@ -24,7 +24,7 @@ import { spawnSync } from 'node:child_process';
 
 // Public, indexable routes: must not be noindex, and must match public/sitemap.xml and public/llms.txt.
 const ROUTES = [
-  '/', '/pricing', '/quote', '/about-us', '/contact', '/giveaway', '/legal', '/testimonials',
+  '/', '/pricing', '/quote', '/about-us', '/contact', '/legal', '/testimonials',
   '/blog',
   '/blog/airbnb-turnover-cleaning-cost-london',
   '/blog/airbnb-turnover-cleaning-checklist',
@@ -42,7 +42,10 @@ const NOINDEX_ROUTES = [
   '/areas/stratford', '/areas/canary-wharf', '/areas/royal-wharf',
   '/404',
 ];
-const ALL_ROUTES = [...ROUTES, ...NOINDEX_ROUTES];
+// Indexable only while a giveaway is open (config/routes.ts sets noindex from config/promos.ts), so either robots
+// rule is accepted. It is kept out of the sitemap and llms.txt because it is short-lived.
+const DATED_ROUTES = ['/giveaway'];
+const ALL_ROUTES = [...ROUTES, ...DATED_ROUTES, ...NOINDEX_ROUTES];
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const TIMEOUT_MS = 30000;
@@ -143,6 +146,7 @@ const main = async () => {
   }
 
   const shell = await readFile(join(DIST, 'index.html'), 'utf8');
+  const shellPreloads = [...shell.matchAll(/<link rel="modulepreload"[^>]*href="([^"]*)"/g)].map(m => m[1]);
   const server = await startServer(shell);
   const origin = `http://127.0.0.1:${server.address().port}`;
   let browser;
@@ -202,6 +206,16 @@ const main = async () => {
           });
         }
 
+        // Drop tags the running app added that a first visit shouldn't load up front: modulepreload links for lazy
+        // chunks (chatbot, notifications) fetched while Puppeteer ran the page, and the analytics script, which the
+        // app injects again in the browser. The build's own modulepreload links (from the shell) are kept.
+        await page.evaluate(shellPreloads => {
+          document.querySelectorAll('link[rel="modulepreload"]').forEach(l => {
+            if (!shellPreloads.includes(l.getAttribute('href'))) l.remove();
+          });
+          document.querySelectorAll('script[src*="/_vercel/insights/"]').forEach(s => s.remove());
+        }, shellPreloads);
+
         const html = '<!DOCTYPE html>\n' + (await page.evaluate(() => document.documentElement.outerHTML));
         const problem = validate(html, route);
         if (problem) failures.push({ route, reason: problem, pageErrors });
@@ -226,7 +240,7 @@ const main = async () => {
     const dupeChecks = [
       ['<title>', dupesOf(ALL_ROUTES, titleOf)],
       ['canonical', dupesOf(ALL_ROUTES, canonicalOf)],
-      ['meta description', dupesOf(ROUTES, descriptionOf)],
+      ['meta description', dupesOf([...ROUTES, ...DATED_ROUTES], descriptionOf)],
     ];
     for (const [what, dupes] of dupeChecks) {
       if (dupes.length) throw new Error(`duplicate ${what} across routes: ${dupes.join(', ')}`);

@@ -3,7 +3,7 @@ import { Page } from '../types';
 import RouteLink from '../components/RouteLink';
 import JsonLd from '../components/JsonLd';
 import { BlogPost as BlogPostData, BlogBlock, blogPostBySlug } from '../content/blog';
-import { PAGE_META, SITE_URL, canonicalUrl } from '../config/routes';
+import { PAGE_META, SITE_URL, canonicalUrl, DEFAULT_OG_IMAGE } from '../config/routes';
 
 interface BlogPostProps {
   post: BlogPostData;
@@ -63,6 +63,7 @@ const BlogPost: React.FC<BlogPostProps> = ({ post, onNavigate }) => {
           dateModified: post.dateModified ?? post.datePublished,
           inLanguage: 'en-GB',
           mainEntityOfPage: canonicalUrl(post.meta.path),
+          image: [DEFAULT_OG_IMAGE],
           author: { '@type': 'Organization', name: 'Airola', url: SITE_URL },
           publisher: {
             '@type': 'Organization',

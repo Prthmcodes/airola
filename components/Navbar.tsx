@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Page, User, AirolaNotification } from '../types';
 import RouteLink from './RouteLink';
+import { isGiveawayOpen } from '../config/promos';
 import { LogOut, Menu, X, LayoutDashboard, Bell, ArrowLeft } from 'lucide-react';
 
 interface NavbarProps {
@@ -36,7 +37,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage, user, onNavigate, onLogout
     { label: 'Packages', page: Page.PRICING },
     { label: 'Blog', page: Page.BLOG },
     { label: 'Services', page: Page.LANDING, hash: 'services', after: scrollToServices },
-    { label: 'Giveaway', page: Page.GIVEAWAY },
+    ...(isGiveawayOpen() ? [{ label: 'Giveaway', page: Page.GIVEAWAY }] : []),
     { label: 'Reviews', page: Page.TESTIMONIALS, wideOnly: true },
     { label: 'About Us', page: Page.ABOUT_US },
   ];

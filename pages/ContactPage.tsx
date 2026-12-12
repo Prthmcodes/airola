@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 const ContactPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
-      <h1 className="text-4xl md:text-5xl font-black text-center mb-6 text-slate-900">Contact Us</h1>
+      <h1 className="text-4xl md:text-5xl font-black text-center mb-6 text-slate-900">Contact Airola</h1>
       <p className="text-lg text-center mb-12 text-slate-600">
         Whether you have a question about our services, pricing, or anything else, our team is ready to help.
       </p>

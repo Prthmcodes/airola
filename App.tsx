@@ -27,6 +27,8 @@ import Footer from './components/Footer';
 import WhatsAppFAB from './components/WhatsAppFAB';
 import LocalBusinessSchema from './components/LocalBusinessSchema';
 import MobileActionBar, { MOBILE_BAR_SPACER } from './components/MobileActionBar';
+import { Analytics } from '@vercel/analytics/react';
+import { dropPrivateRoutes, trackContactClicks } from './utils/analytics';
 
 // Private and post-quote routes load on demand, keeping them out of the public pages' bundle.
 const OwnerDashboard = lazy(() => import('./pages/OwnerDashboard'));
@@ -104,6 +106,9 @@ const App: React.FC = () => {
   useEffect(() => {
     saveQuoteDraft(currentQuote);
   }, [currentQuote]);
+
+  // Count WhatsApp, call, email and Instagram link clicks (Vercel Web Analytics)
+  useEffect(() => trackContactClicks(), []);
 
   const refreshData = async () => {
     const session = await db.getSession();
@@ -315,6 +320,8 @@ const App: React.FC = () => {
         onToggleNotifications={() => setShowNotifications(!showNotifications)}
       />
       <LocalBusinessSchema />
+      {/* Vercel Web Analytics: cookieless page views; SPA navigations are picked up from the history API */}
+      <Analytics mode={import.meta.env.DEV ? 'development' : 'production'} beforeSend={dropPrivateRoutes} />
       <main id="main" tabIndex={-1} className="flex-grow pt-[90px] focus:outline-none">
         <ErrorBoundary key={currentPage}>
           <Suspense fallback={<PageLoading />}>

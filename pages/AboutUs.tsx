@@ -27,10 +27,10 @@ const AboutUs: React.FC<AboutUsProps> = ({ onNavigate }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
-              <p className="text-[#2D6E5F] font-black tracking-[0.05em] uppercase text-sm mb-4">About Us</p>
-              <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
+              <h1 className="text-[#2D6E5F] font-black tracking-[0.05em] uppercase text-sm mb-4">About Airola</h1>
+              <p className="text-4xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
                 Built for Hosts Who Value <span className="text-[#2D6E5F]">Peace of Mind</span>
-              </h1>
+              </p>
               <p className="text-lg text-slate-600 leading-relaxed font-medium mb-6">
                 Airola was created to remove the stress from short-let turnovers in East London. We focus on reliability, clear pricing and photo proof after every clean. Whether you host one property or several, we make turnovers easy.
               </p>

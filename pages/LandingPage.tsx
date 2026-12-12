@@ -8,7 +8,7 @@ import { GIVEAWAY_ENDS_AT, isGiveawayOpen, formatUkDate, INSTAGRAM_URL, INSTAGRA
 import { REBOOK_RULE, REBOOK_DETAIL, ONE_OFFER_RULE, EXTRA_BEDROOM, tierPrice } from '../config/pricing';
 import IllustrativeLabel from '../components/IllustrativeLabel';
 import { SITE_IMAGES } from '../config/images';
-import { areaPageFor } from '../config/areas';
+import { areaPageFor, SERVICE_AREAS } from '../config/areas';
 import SafeImage from '../components/SafeImage';
 import JsonLd from '../components/JsonLd';
 import TestimonialCard from '../components/TestimonialCard';
@@ -105,7 +105,11 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <h1 className="text-[clamp(2.125rem,7.5vw+0.5rem,3rem)] md:text-7xl font-extrabold text-white mb-4 sm:mb-6 tracking-tight leading-tight drop-shadow-lg animate-fade-up">
+          {/* The H1 names the service and place; the big tagline below is a styled paragraph */}
+          <h1 className="text-sm sm:text-base font-bold uppercase tracking-[0.08em] text-[rgb(204,236,229)] mb-3 drop-shadow animate-fade-up">
+            Airbnb turnover cleaning in East London
+          </h1>
+          <p className="text-[clamp(2.125rem,7.5vw+0.5rem,3rem)] md:text-7xl font-extrabold text-white mb-4 sm:mb-6 tracking-tight leading-tight drop-shadow-lg animate-fade-up">
             Flawless Airbnb Turnovers <br className="hidden md:block" />
             {reducedMotion ? (
               <span className="text-[rgb(172,216,206)] whitespace-nowrap">Every Check-Out.</span>
@@ -133,7 +137,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 </span>
               </>
             )}
-          </h1>
+          </p>
           <p className="text-lg sm:text-xl text-slate-100 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed opacity-90 animate-fade-up fade-delay-1">
             Turnover cleaning for Airbnb hosts in East London. We clean, restock and send you photo proof after every job, so you never stress about check-in day again.
           </p>
@@ -551,7 +555,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {['Stratford', 'Royal Wharf', 'Canary Wharf', 'Canning Town', 'Hackney Wick', 'Bow', 'Mile End', 'Leyton'].map(area => {
+            {SERVICE_AREAS.map(area => {
               // Areas with their own page link to it; the rest stay as labels.
               const areaPage = areaPageFor(area);
               const chip = 'px-5 py-2.5 bg-white rounded-full border border-[rgb(204,236,229)] text-slate-700 font-bold text-sm shadow-sm flex items-center';

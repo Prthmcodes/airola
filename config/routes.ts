@@ -2,6 +2,7 @@ import { Page } from '../types';
 import { AREA_PAGES, areaNeedsConfirmation } from './areas';
 import { BLOG_INDEX_META, BLOG_POSTS } from '../content/blog';
 import { EXTRA_BEDROOM, tierPrice } from './pricing';
+import { isGiveawayOpen } from './promos';
 
 const blogPostMeta = (page: Page) => {
   const post = BLOG_POSTS.find(p => p.page === page);
@@ -11,6 +12,8 @@ const blogPostMeta = (page: Page) => {
 
 // Canonical host: the apex domain (non-www) serves the site directly. Canonicals, og:url and the sitemap all use it.
 export const SITE_URL = 'https://airola.co.uk';
+// Node id of the sitewide LocalBusiness JSON-LD, referenced by other blocks (e.g. the Service on /pricing).
+export const BUSINESS_ID = `${SITE_URL}/#business`;
 // Branded 1200x630 card (logo and brand colours), used for every page that has no image of its own.
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
 export const DEFAULT_OG_IMAGE_ALT = 'Airola logo with the words Airbnb turnover cleaning, East London';
@@ -30,7 +33,7 @@ export const PAGE_META: Record<Page, PageMeta> = {
   [Page.PRICING]: { path: '/pricing', title: `Airbnb Cleaning Prices, From £${tierPrice('standard')} | Airola`, description: `Airbnb turnover cleaning prices in East London: Standard from £${tierPrice('standard')}, Premium from £${tierPrice('premium')} (1-bed), +£${EXTRA_BEDROOM} per extra bedroom. No contract, photo proof every clean.` },
   [Page.QUOTE]: { path: '/quote', title: 'Get Your Turnover Clean Price in 60 Seconds | Airola', description: 'Instant price for your Airbnb turnover clean in East London. Choose bedrooms, package and add-ons and see your total in about 60 seconds. No payment now.' },
   [Page.REVIEW]: { path: '/quote/review', title: 'Review Your Quote | Airola', description: 'Confirm your Airbnb turnover cleaning quote.', noindex: true },
-  [Page.GIVEAWAY]: { path: '/giveaway', title: 'Win a Free Turnover Clean | Airola Giveaway', description: 'Airbnb hosts in Stratford, Canary Wharf and Royal Wharf: enter free to win a free Standard Turnover or cleaning credit. Closes Sunday 13 December 2026.' },
+  [Page.GIVEAWAY]: { path: '/giveaway', title: 'Win a Free Turnover Clean | Airola Giveaway', description: 'Airbnb hosts in Stratford, Canary Wharf and Royal Wharf: enter free to win a free Standard Turnover or cleaning credit. Closes Sunday 13 December 2026.', noindex: !isGiveawayOpen() },
   [Page.ABOUT_US]: { path: '/about-us', title: 'About Airola | Airbnb Turnover Cleaners in East London', description: 'About Airola: an East London team that only does Airbnb and short-let turnover cleaning, with photo proof sent to your WhatsApp after every clean we do.' },
   [Page.TESTIMONIALS]: { path: '/testimonials', title: 'Airbnb Host Reviews | Airola', description: "Reviews from East London Airbnb hosts on Airola's turnover cleaning, with photo proof after every clean. Cleaned with us? Leave your own review." },
   [Page.CONTACT]: { path: '/contact', title: 'Contact Airola | Airbnb Cleaning East London', description: 'Contact Airola about Airbnb turnover cleaning in East London by WhatsApp, phone or email. Serving Stratford, Royal Wharf, Canary Wharf and nearby areas.' },

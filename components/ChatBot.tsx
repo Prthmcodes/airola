@@ -5,6 +5,7 @@ import { useFocusTrap } from './useFocusTrap';
 import { OPEN_CHAT_EVENT } from './MobileActionBar';
 import { TIER_NAMES, tierPrice, rebookPrice, formatPrice, REBOOK_DISCOUNT_PERCENT, REBOOK_RULE, REBOOK_DETAIL, ONE_OFFER_RULE } from '../config/pricing';
 import { isGiveawayOpen } from '../config/promos';
+import { SERVICE_AREAS_TEXT } from '../config/areas';
 
 interface ChatBotProps {
   onNavigate: (page: Page) => void;
@@ -15,7 +16,7 @@ interface Msg {
   text: string;
 }
 
-const AREAS = 'Stratford, Royal Wharf, Canary Wharf, Canning Town, Hackney Wick, Bow, Mile End and Leyton';
+const AREAS = SERVICE_AREAS_TEXT;
 
 const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
   const [open, setOpen] = useState(false);

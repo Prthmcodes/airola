@@ -9,7 +9,7 @@
 
 import { Page } from '../types';
 import { TIER_NAMES, EXTRA_BEDROOM, REBOOK_WINDOW_DAYS, REBOOK_DISCOUNT_PERCENT, REBOOK_RULE, ONE_OFFER_RULE, tierPrice, rebookPrice, formatPrice } from '../config/pricing';
-import { AREA_PAGES } from '../config/areas';
+import { AREA_PAGES, SERVICE_AREAS_TEXT } from '../config/areas';
 
 const AREA_NAMES = Object.values(AREA_PAGES).map(a => a.name);
 const AREA_LIST = `${AREA_NAMES.slice(0, -1).join(', ')} and ${AREA_NAMES[AREA_NAMES.length - 1]}`;
@@ -255,7 +255,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faq: [
       { q: 'Is a linen change included?', a: 'A linen change and bed making, using your clean linen, are included in both Standard Turnover and Premium Turnover.' },
       { q: 'Do I pay when I request a quote?', a: 'No. There is no payment when you get your price, and your final price is confirmed before we clean.' },
-      { q: 'Which areas do you cover?', a: 'We focus on East London, including Stratford, Royal Wharf, Canary Wharf, Canning Town, Hackney Wick, Bow, Mile End and Leyton.' },
+      { q: 'Which areas do you cover?', a: `We focus on East London, including ${SERVICE_AREAS_TEXT}.` },
     ],
     related: ['airbnb-cleaning-fee', 'airbnb-turnover-cleaning-checklist'],
   }),

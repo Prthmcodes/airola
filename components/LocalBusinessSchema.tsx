@@ -1,7 +1,7 @@
 import React from 'react';
 import JsonLd from './JsonLd';
-import { SITE_URL, DEFAULT_OG_IMAGE } from '../config/routes';
-import { AREA_PAGES } from '../config/areas';
+import { SITE_URL, DEFAULT_OG_IMAGE, BUSINESS_ID } from '../config/routes';
+import { SERVICE_AREAS } from '../config/areas';
 import { TIER_NAMES, tierPrice } from '../config/pricing';
 import { INSTAGRAM_URL } from '../config/promos';
 
@@ -12,7 +12,7 @@ import { INSTAGRAM_URL } from '../config/promos';
 export const LOCAL_BUSINESS_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  '@id': SITE_URL,
+  '@id': BUSINESS_ID,
   name: 'Airola',
   description: 'Airbnb and short-let turnover cleaning in East London with photo proof after every clean.',
   url: SITE_URL,
@@ -23,11 +23,11 @@ export const LOCAL_BUSINESS_SCHEMA = {
   priceRange: '££',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Stratford, London',
+    addressLocality: 'London',
     addressRegion: 'Greater London',
     addressCountry: 'GB',
   },
-  areaServed: Object.values(AREA_PAGES).map(a => ({ '@type': 'Place', name: a.name })),
+  areaServed: SERVICE_AREAS.map(name => ({ '@type': 'Place', name: `${name}, London` })),
   makesOffer: [
     {
       '@type': 'Offer',

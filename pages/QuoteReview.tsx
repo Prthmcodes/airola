@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { trackQuoteSubmitted } from '../utils/analytics';
 import { Page, QuoteData, CleaningTask, User } from '../types';
 import RouteLink from '../components/RouteLink';
 import { db } from '../db';
@@ -124,6 +125,7 @@ const QuoteReview: React.FC<QuoteReviewProps> = ({ quote, setQuote, onNavigate, 
       ]);
 
       clearQuoteDraft();
+      trackQuoteSubmitted(quote.cleaningType, quote.beds);
       setIsSent(true);
       if (user.isLoggedIn) {
         setTimeout(() => onNavigate(Page.DASHBOARD), 3000);

@@ -1,6 +1,11 @@
 import { tierPrice } from './pricing';
 import { Page } from '../types';
 
+// Every area Airola serves, in display order. Used by the home page, chatbot, blog FAQ and LocalBusiness JSON-LD.
+// public/llms.txt lists the same areas: keep it in step.
+export const SERVICE_AREAS = ['Stratford', 'Royal Wharf', 'Canary Wharf', 'Canning Town', 'Hackney Wick', 'Bow', 'Mile End', 'Leyton'] as const;
+export const SERVICE_AREAS_TEXT = `${SERVICE_AREAS.slice(0, -1).join(', ')} and ${SERVICE_AREAS[SERVICE_AREAS.length - 1]}`;
+
 // Location pages (/areas/...). Everything outside `local` reuses facts already on the site.
 // `local` holds area-specific details. Each starts as a [CONFIRM: ...] placeholder: placeholders are
 // never shown to visitors, and the page stays noindex (and out of the sitemap) until none remain.

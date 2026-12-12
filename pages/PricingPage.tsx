@@ -2,7 +2,7 @@ import React from 'react';
 import { Page, Package } from '../types';
 import RouteLink from '../components/RouteLink';
 import JsonLd from '../components/JsonLd';
-import { SITE_URL } from '../config/routes';
+import { SITE_URL, BUSINESS_ID } from '../config/routes';
 import {
   TIER_BASE, TIER_NAMES, TIER_FEATURES, EXTRA_BEDROOM, STANDARD_ADD_ONS, STANDARD_ADD_ONS_TOTAL, PREMIUM_DIFFERENCE,
   REBOOK_DISCOUNT_PERCENT, REBOOK_SHORT, REBOOK_RULE, REBOOK_DETAIL, ONE_OFFER_RULE,
@@ -28,7 +28,7 @@ const PRICING_SCHEMA = {
   '@type': 'Service',
   name: 'Airbnb turnover cleaning',
   serviceType: 'Short-let turnover cleaning',
-  provider: { '@id': SITE_URL },
+  provider: { '@id': BUSINESS_ID },
   areaServed: { '@type': 'Place', name: 'East London' },
   url: `${SITE_URL}/pricing`,
   hasOfferCatalog: {
@@ -78,7 +78,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
       <JsonLd data={PRICING_SCHEMA} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Simple, Honest Pricing</h1>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Airbnb Turnover Cleaning Prices</h1>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">Prices below are for a 1-bedroom property. Add £{EXTRA_BEDROOM} per extra bedroom. Your exact price is confirmed before we clean.</p>
         </div>
 
