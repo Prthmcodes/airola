@@ -55,13 +55,94 @@ const post = (p: Omit<BlogPost, 'meta' | 'datePublished'> & { metaTitle: string;
 export const BLOG_POSTS: BlogPost[] = [
   // Newest first: the blog index lists posts in this order.
   post({
+    page: Page.BLOG_TURNOVER_MEANING,
+    slug: 'what-is-an-airbnb-turnover',
+    title: 'What is an Airbnb turnover? And what does same-day turnover mean?',
+    metaTitle: 'What Is an Airbnb Turnover? Same-Day Turnover Explained | Airola',
+    description: 'An Airbnb turnover is everything that happens between one guest checking out and the next checking in. What it includes, what same-day turnover means, and how to plan for it.',
+    datePublished: '2026-12-14',
+    intro: [
+      "An Airbnb turnover is the work that gets a property ready between one guest checking out and the next guest checking in: cleaning, changing the linen, restocking and checking for damage. A same-day turnover is when both happen on the same day, so all of that has to fit into the hours between check-out and check-in.",
+      "This guide explains what a turnover includes, how it differs from an ordinary clean, what same-day turnover means for hosts, and how to plan for one.",
+    ],
+    sections: [
+      {
+        heading: 'What an Airbnb turnover means',
+        blocks: [
+          { type: 'p', text: "In short-let hosting, \"turnover\" means turning the property over from one guest to the next. It starts when a guest checks out and ends when the property is ready for the next arrival. The word is used for both the gap between stays and the clean that happens in it, which is why you will see \"turnover\", \"turnover clean\" and \"changeover\" used for the same thing." },
+          { type: 'p', text: "The aim is simple: the next guest should walk into a property that looks as if nobody has stayed there before them." },
+        ],
+      },
+      {
+        heading: 'What a turnover usually includes',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Cleaning the kitchen, bathroom and floors, and wiping down surfaces guests touch.',
+              'Stripping the beds and making them with clean linen, and replacing towels.',
+              'Emptying the bins and taking rubbish out.',
+              'Checking for damage, missing items and anything left behind by the last guest.',
+              'Checking supplies such as toilet roll, soap and tea, and restocking or flagging what is low.',
+              'Resetting the property: furniture back in place, remotes and guides where guests expect them.',
+              'Confirming the property is ready, ideally with photos sent to the host.',
+            ],
+          },
+          { type: 'p', text: "Our [Airbnb turnover cleaning checklist](/blog/airbnb-turnover-cleaning-checklist) goes through this room by room." },
+        ],
+      },
+      {
+        heading: 'How a turnover clean differs from a regular clean',
+        blocks: [
+          { type: 'p', text: "A regular home clean is about keeping a lived-in home tidy. A turnover clean is about handing a property to a paying guest. That adds jobs a regular clean does not have, such as making beds with fresh linen, checking for damage and low stock, and resetting the property to the same standard every time. It also runs to a deadline: the next guest's check-in time." },
+          { type: 'p', text: "Deep cleans, such as inside the oven or behind furniture, are usually done separately and less often, so that each turnover can stay quick and consistent." },
+        ],
+      },
+      {
+        heading: 'What same-day turnover means',
+        blocks: [
+          { type: 'p', text: "A same-day turnover is when one guest checks out and the next checks in on the same day. Your cleaner has only the time between your check-out and check-in to do the whole turnover. If a guest leaves late, that window gets shorter." },
+          { type: 'p', text: "Same-day turnovers are common in busy periods and in popular areas, because they let you accept back-to-back bookings without leaving a night empty. They work well with planning: set check-out and check-in times that leave enough room, keep spare linen at the property, and agree in advance what happens if a guest leaves late. Our guide to [preparing for a same-day turnover](/blog/same-day-airbnb-turnover-preparation) covers this in detail." },
+        ],
+      },
+      {
+        heading: 'How long a turnover takes',
+        blocks: [
+          { type: 'p', text: "It depends on the size and layout of the property, how the last guest left it, and what the turnover includes. A small flat left in good order is much quicker than a larger home after a long stay. We explain what affects timing in [how long an Airbnb turnover clean takes](/blog/how-long-does-an-airbnb-turnover-clean-take)." },
+        ],
+      },
+      {
+        heading: 'What an Airbnb turnover costs',
+        blocks: [
+          { type: 'p', text: `Prices vary by provider, property size and what is included. Airola's prices are on our [pricing page](/pricing): a ${TIER_NAMES.standard} starts from £${tierPrice('standard')} for a 1-bed, and every package adds £${EXTRA_BEDROOM} per extra bedroom. Many hosts cover this cost through the cleaning fee they charge guests; see [how to set your Airbnb cleaning fee](/blog/airbnb-cleaning-fee).` },
+        ],
+      },
+      {
+        heading: 'How Airola handles turnovers',
+        blocks: [
+          { type: 'p', text: `Airola does turnover cleaning for Airbnb and short-let hosts in ${SERVICE_AREAS_TEXT}. Every turnover includes a linen change and bed making using your clean linen, a damage and low-stock check, and photo confirmation sent to your WhatsApp when we finish. Same-day cleans are available subject to availability.` },
+          { type: 'p', text: "See what is included on our [pricing page](/pricing), or [get your price](/quote) for your property." },
+        ],
+      },
+    ],
+    faq: [
+      { q: 'What is a turnover in Airbnb?', a: 'A turnover is the work done between one guest checking out and the next checking in: cleaning, changing the linen, restocking and checking for damage, so the property is ready for the next stay.' },
+      { q: 'What does same-day turnover mean?', a: 'It means one guest checks out and the next checks in on the same day, so the whole turnover has to be done in the hours between check-out and check-in.' },
+      { q: 'Is a turnover the same as a changeover?', a: 'Yes. "Turnover" and "changeover" are both used for the gap between guests and the clean that happens in it.' },
+      { q: 'Who supplies the linen for a turnover?', a: 'It depends on the arrangement. At Airola we change the linen and make the beds using your clean linen, so it helps to keep spare sets at the property.' },
+      { q: 'Can I do same-day turnovers without being at the property?', a: 'Yes, many hosts do. Clear access instructions, spare linen on site and photo confirmation after the clean make it possible to manage remotely.' },
+    ],
+    related: ['same-day-airbnb-turnover-preparation', 'airbnb-turnover-cleaning-checklist'],
+  }),
+  post({
     page: Page.BLOG_CLEANING_FEE,
     slug: 'airbnb-cleaning-fee',
     title: 'How much cleaning fee should an Airbnb host charge?',
     metaTitle: 'Airbnb Cleaning Fee: How Much to Charge | Airola',
     description: 'How much to charge for cleaning on Airbnb: cover your full turnover cost, adjust for size and length of stay, with a worked example using real prices.',
     datePublished: '2026-11-04',
-    dateModified: '2026-11-15',
+    // Revised 2026-12-14: extra-bedroom price changed, so the worked example changed.
+    dateModified: '2026-12-14',
     intro: [
       "Set your Airbnb cleaning fee so it covers what one turnover really costs you: the clean itself, plus laundry, restocking and supplies. In practice, start from your cleaner's price per turnover for your property size, then add your own extra costs on top.",
       "There is no single right number for every listing. Here is how to work out your own figure, with a worked example using Airola's prices.",
@@ -179,6 +260,8 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'How much does Airbnb turnover cleaning cost in London?',
     metaTitle: 'Airbnb Turnover Cleaning Cost in London | Airola',
     description: `What decides the price of an Airbnb turnover clean in London, what should be included, and how to plan for it. Airola turnovers start from £${tierPrice('standard')}.`,
+    // Revised 2026-12-14: extra-bedroom price changed.
+    dateModified: '2026-12-14',
     intro: [
       "Cleaning is one of the few costs you pay on almost every booking, so it is worth understanding what you are paying for. The price of a turnover clean is not one fixed number across London. It depends on your property, what you want done between guests, and how often you need it.",
       "This guide explains what usually drives the price, what a fair turnover should include, and exactly what Airola charges for hosts in East London.",

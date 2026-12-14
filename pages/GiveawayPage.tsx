@@ -3,12 +3,12 @@ import { Page } from '../types';
 import RouteLink from '../components/RouteLink';
 import { db } from '../db';
 import { appendToSheet } from '../sheets';
-import { Trophy, Gift, Star, ChevronLeft, ChevronDown } from 'lucide-react';
+import { Trophy, ChevronLeft, ChevronDown } from 'lucide-react';
 import {
   GIVEAWAY_STARTS_AT, GIVEAWAY_ENDS_AT, GIVEAWAY_PROMOTER, GIVEAWAY_DRAW_METHOD, GIVEAWAY_PRIZE_VALID_DAYS,
   GIVEAWAY_CAMPAIGN, INSTAGRAM_URL, INSTAGRAM_HANDLE, isGiveawayOpen, formatUkDate,
 } from '../config/promos';
-import { AREA_PAGES } from '../config/areas';
+import { SERVICE_AREAS, SERVICE_AREAS_TEXT } from '../config/areas';
 import { TIER_NAMES, tierPrice } from '../config/pricing';
 import { whatsappWithText } from '../components/ContactOptions';
 
@@ -24,12 +24,11 @@ const OPENS = formatUkDate(GIVEAWAY_STARTS_AT);
 const CLOSES = formatUkDate(GIVEAWAY_ENDS_AT);
 
 // Eligible areas: the areas Airola serves, from config/areas.ts.
-const AREAS = Object.values(AREA_PAGES).map(a => a.name);
-const AREAS_TEXT = `${AREAS.slice(0, -1).join(', ')} and ${AREAS[AREAS.length - 1]}`;
+const AREAS: readonly string[] = SERVICE_AREAS;
+const AREAS_TEXT = SERVICE_AREAS_TEXT;
 
-// 1st prize: a free Standard Turnover for up to 2 bedrooms.
-const FIRST_PRIZE_1_BED = tierPrice('standard', 1);
-const FIRST_PRIZE_2_BED = tierPrice('standard', 2);
+// The prize: one free 1-bed Standard Turnover. For a larger property it is worth this much off a Standard Turnover.
+const PRIZE_VALUE = tierPrice('standard', 1);
 
 type Phase = 'upcoming' | 'open' | 'closed';
 const phaseAt = (now: Date): Phase => (now < GIVEAWAY_STARTS_AT ? 'upcoming' : isGiveawayOpen(now) ? 'open' : 'closed');
@@ -133,9 +132,7 @@ export const GiveawayPage: React.FC<GiveawayPageProps> = ({ onNavigate }) => {
   const describedBy = (msg: string) => (error === msg ? 'giveaway-error' : undefined);
 
   const prizes = [
-    { icon: <Trophy className="w-7 h-7" />, label: '1st Prize', title: 'Free Standard Turnover', sub: `For a property of up to 2 bedrooms, worth £${FIRST_PRIZE_1_BED} for a 1-bed or £${FIRST_PRIZE_2_BED} for a 2-bed` },
-    { icon: <Gift className="w-7 h-7" />, label: '2nd Prize', title: '£25 Credit', sub: 'Taken off the price of one booked clean' },
-    { icon: <Star className="w-7 h-7" />, label: '3rd Prize', title: '£15 Credit', sub: 'Taken off the price of one booked clean' },
+    { icon: <Trophy className="w-7 h-7" />, label: 'The prize', title: `Free ${TIER_NAMES.standard}`, sub: `For a 1-bedroom property, worth £${PRIZE_VALUE}. For a larger property, £${PRIZE_VALUE} off a ${TIER_NAMES.standard}.` },
   ];
 
   return (
@@ -153,7 +150,7 @@ export const GiveawayPage: React.FC<GiveawayPageProps> = ({ onNavigate }) => {
             Win a <span className="text-[#2D6E5F]">Free</span> Turnover Clean
           </h1>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            For Airbnb and short-let hosts in {AREAS_TEXT}. Three winners, chosen by random draw. Free to enter: no purchase or payment at any stage.
+            For Airbnb and short-let hosts in {AREAS_TEXT}. One winner, chosen by random draw. Free to enter: no purchase or payment at any stage.
           </p>
         </div>
 
@@ -183,7 +180,7 @@ export const GiveawayPage: React.FC<GiveawayPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Prizes */}
-        <div className="grid md:grid-cols-3 gap-6 mb-14">
+        <div className="grid gap-6 mb-14 max-w-md mx-auto">
           {prizes.map((p, i) => (
             <div key={i} className={`p-8 rounded-[2rem] text-center border transition-all hover:-translate-y-1 hover:shadow-xl ${i === 0 ? 'bg-[#2D6E5F] text-white border-[rgb(61,141,122)] shadow-xl' : 'bg-white text-slate-900 border-slate-100 shadow-md'}`}>
               <div className={`w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-4 ${i === 0 ? 'bg-white/15 text-white' : 'bg-[rgb(235,247,244)] text-[rgb(61,141,122)]'}`}>
@@ -274,7 +271,7 @@ export const GiveawayPage: React.FC<GiveawayPageProps> = ({ onNavigate }) => {
             <>
               <h2 className="text-2xl font-black text-slate-900 mb-4">This giveaway has closed</h2>
               <p className="text-slate-700 leading-relaxed mb-6">
-                Entries closed {CLOSES} (UK time). The draw takes place within 7 days of closing, and winners are contacted by email or phone within 3 days of the draw. Follow @{INSTAGRAM_HANDLE} to hear about the next one.
+                Entries closed {CLOSES} (UK time). The draw takes place within 7 days of closing, and the winner is contacted by email or phone within 3 days of the draw. Follow @{INSTAGRAM_HANDLE} to hear about the next one.
               </p>
             </>
           ) : (
@@ -302,18 +299,11 @@ export const GiveawayPage: React.FC<GiveawayPageProps> = ({ onNavigate }) => {
             <li>How to enter: complete the entry form on this page. Entry is free. No purchase or payment is needed at any stage. One entry per person.</li>
             <li>Who can enter: UK residents aged 18 or over who host an Airbnb or short-let in an area Airola serves ({AREAS_TEXT}). People who work for Airola and their households cannot enter.</li>
             <li>The giveaway opens {OPENS} and closes {CLOSES}, UK time. Entries received outside these times are not accepted.</li>
-            <li>
-              Prizes, for three winners:
-              <ul className="list-disc pl-5 mt-2 space-y-1">
-                <li>1st: one free {TIER_NAMES.standard} for a property of up to 2 bedrooms (worth £{FIRST_PRIZE_1_BED} for a 1-bed or £{FIRST_PRIZE_2_BED} for a 2-bed).</li>
-                <li>2nd: £25 cleaning credit.</li>
-                <li>3rd: £15 cleaning credit.</li>
-              </ul>
-            </li>
-            <li>Credits are taken off the price of one booked clean. A prize is claimed when the winner books a clean with Airola, within {GIVEAWAY_PRIZE_VALID_DAYS} days of being notified. The property must be in an area Airola serves ({AREAS_TEXT}). There is no cash alternative. Prizes cannot be combined with other offers, including the rebook discount, or transferred.</li>
-            <li>The three winners are chosen by {GIVEAWAY_DRAW_METHOD}. The draw takes place within 7 days of the closing date.</li>
-            <li>Winners are contacted by email or phone within 3 days of the draw and have 7 days to reply. If a winner does not reply within 7 days, another winner is drawn.</li>
-            <li>Winners' names are not published without their consent. The name of the winners is available on request by emailing contact@airola.co.uk.</li>
+            <li>Prize, for one winner: one free {TIER_NAMES.standard} for a 1-bedroom property, worth £{PRIZE_VALUE}. If the winner's property has more bedrooms, the prize is £{PRIZE_VALUE} off the price of one {TIER_NAMES.standard}, and the winner pays the rest.</li>
+            <li>The prize is claimed when the winner books a clean with Airola, within {GIVEAWAY_PRIZE_VALID_DAYS} days of being notified. The property must be in an area Airola serves ({AREAS_TEXT}). There is no cash alternative. Prizes cannot be combined with other offers, including the rebook discount, or transferred.</li>
+            <li>The winner is chosen by {GIVEAWAY_DRAW_METHOD}. The draw takes place within 7 days of the closing date.</li>
+            <li>The winner is contacted by email or phone within 3 days of the draw and have 7 days to reply. If the winner does not reply within 7 days, another winner is drawn.</li>
+            <li>The winner's name is not published without their consent. The winner's name is available on request by emailing contact@airola.co.uk.</li>
             <li>
               Your details are used to run the giveaway. Only if you tick the boxes, we also email you host tips and offers, or publish an anonymised version of your story. See the{' '}
               <RouteLink page={Page.LEGAL} onNavigate={onNavigate} className={linkClass}>privacy notice</RouteLink>.

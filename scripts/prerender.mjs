@@ -31,6 +31,7 @@ const ROUTES = [
   '/blog/how-long-does-an-airbnb-turnover-clean-take',
   '/blog/same-day-airbnb-turnover-preparation',
   '/blog/photo-proof-after-cleaning-airbnb',
+  '/blog/what-is-an-airbnb-turnover',
   '/blog/airbnb-cleaning-fee',
 ];
 

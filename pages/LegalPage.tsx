@@ -44,8 +44,8 @@ const LegalPage: React.FC = () => {
         <p className="mb-4 leading-relaxed">
           Giveaway prizes cannot be exchanged for cash, combined with other offers or transferred. The full giveaway
           terms are on the giveaway page. Giveaway promoter: Nandni Thakur trading as Airola, 44 Aylmer Road, Dagenham, RM8 3LP, United Kingdom,
-          contact@airola.co.uk. The name of the winners is available on request by emailing contact@airola.co.uk.
-          Winners' names will only be published with their permission. We reserve the right to decline service
+          contact@airola.co.uk. The winner's name is available on request by emailing contact@airola.co.uk.
+          The winner's name will only be published with their permission. We reserve the right to decline service
           for properties that cannot be verified.
         </p>
         {/* [CONFIRM: active public liability policy] */}

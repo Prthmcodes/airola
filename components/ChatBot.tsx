@@ -138,7 +138,7 @@ const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
     }
     if (/(giveaway|win|prize|competition)/.test(q)) {
       if (isGiveawayOpen()) {
-        bot("Our giveaway is open and free to enter: win a free Standard Turnover, or £25 or £15 cleaning credit. Taking you to the entry page.", defaultChips);
+        bot(`Our giveaway is open and free to enter: one winner gets a free 1-bed ${TIER_NAMES.standard}, worth £${tierPrice('standard')}. Taking you to the entry page.`, defaultChips);
       } else {
         bot("Our giveaway isn't open right now. Taking you to the giveaway page for the dates and terms.", defaultChips);
       }

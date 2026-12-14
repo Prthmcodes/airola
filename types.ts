@@ -25,7 +25,8 @@ export enum Page {
   BLOG_DURATION = 'blog_duration',
   BLOG_SAME_DAY = 'blog_same_day',
   BLOG_PHOTO_PROOF = 'blog_photo_proof',
-  BLOG_CLEANING_FEE = 'blog_cleaning_fee'
+  BLOG_CLEANING_FEE = 'blog_cleaning_fee',
+  BLOG_TURNOVER_MEANING = 'blog_turnover_meaning'
 }
 
 export type UserRole = 'owner' | 'admin';

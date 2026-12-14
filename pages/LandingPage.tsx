@@ -5,7 +5,7 @@ import RouteLink from '../components/RouteLink';
 import { Sparkles, Calendar, ShoppingBag, CheckCircle, Star, ArrowRight, Gift, Trophy, Armchair, Shield, MessageCircle, Plus, Minus, Clock, Camera, MapPin, Instagram, PoundSterling, House } from 'lucide-react';
 import { TypeAnimation } from 'react-type-animation';
 import { GIVEAWAY_ENDS_AT, isGiveawayOpen, formatUkDate, INSTAGRAM_URL, INSTAGRAM_DM_URL } from '../config/promos';
-import { REBOOK_RULE, REBOOK_DETAIL, ONE_OFFER_RULE, EXTRA_BEDROOM, tierPrice } from '../config/pricing';
+import { REBOOK_RULE, REBOOK_DETAIL, ONE_OFFER_RULE, EXTRA_BEDROOM, TIER_NAMES, tierPrice } from '../config/pricing';
 import IllustrativeLabel from '../components/IllustrativeLabel';
 import { SITE_IMAGES } from '../config/images';
 import { areaPageFor, SERVICE_AREAS } from '../config/areas';
@@ -646,7 +646,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 Win a <span className="text-[#2D6E5F]">free turnover clean</span>
               </h2>
               <p className="text-slate-600 text-lg mb-8 font-medium leading-relaxed">
-                Airbnb and short-let hosts in the areas we serve can enter free to win a free Standard Turnover. No purchase needed. Closes {formatUkDate(GIVEAWAY_ENDS_AT)}.
+                Airbnb and short-let hosts in the areas we serve can enter free to win a free Standard Turnover for a 1-bed, worth £{tierPrice('standard')}. No purchase needed. Closes {formatUkDate(GIVEAWAY_ENDS_AT)}.
               </p>
               <RouteLink page={Page.GIVEAWAY} onNavigate={onNavigate} className="flex items-center px-8 py-4 bg-[#2D6E5F] text-white rounded-2xl font-black text-lg hover:bg-[#245A4E] transition-all shadow-lg">
                 Enter the Giveaway <ArrowRight className="w-5 h-5 ml-2" />
@@ -678,16 +678,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             {giveawayOpen && (
             <div className="mt-12 md:mt-0 grid grid-cols-1 gap-4 relative z-10">
               <div className="bg-white/50 backdrop-blur-md p-4 rounded-2xl border border-[rgb(172,216,206)] shadow-md">
-                <p className="text-xs font-bold text-[#2D6E5F] uppercase tracking-wider mb-1">1st Prize</p>
+                <p className="text-xs font-bold text-[#2D6E5F] uppercase tracking-wider mb-1">The prize</p>
                 <p className="price text-2xl text-[rgb(45,110,95)]">Free Clean</p>
-              </div>
-              <div className="bg-white/50 backdrop-blur-md p-4 rounded-2xl border border-[rgb(172,216,206)] shadow-md">
-                <p className="text-xs font-bold text-[#2D6E5F] uppercase tracking-wider mb-1">2nd Prize</p>
-                <p className="price text-2xl text-slate-900">£25 Credit</p>
-              </div>
-              <div className="bg-white/50 backdrop-blur-md p-4 rounded-2xl border border-[rgb(172,216,206)] shadow-md">
-                <p className="text-xs font-bold text-[#2D6E5F] uppercase tracking-wider mb-1">3rd Prize</p>
-                <p className="price text-2xl text-slate-900">£15 Credit</p>
+                <p className="text-sm text-slate-700 font-medium">1-bed {TIER_NAMES.standard}, worth £{tierPrice('standard')}</p>
               </div>
             </div>
             )}

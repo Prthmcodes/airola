@@ -6,7 +6,7 @@ export type Tier = 'standard' | 'premium';
 // Base prices, 1-bedroom, one-off. Change prices here and nowhere else.
 export const STANDARD_1BED = 55;
 export const PREMIUM_1BED = 75;
-export const EXTRA_BEDROOM = 20;
+export const EXTRA_BEDROOM = 15;
 
 export const TIER_BASE: Record<Tier, number> = { standard: STANDARD_1BED, premium: PREMIUM_1BED };
 export const TIER_NAMES: Record<Tier, string> = { standard: 'Standard Turnover', premium: 'Premium Turnover' };
@@ -85,4 +85,4 @@ export const REBOOK_RULE =
 export const REBOOK_DETAIL =
   `Your first clean at a property is at the full price. A clean qualifies if it is booked no later than ${REBOOK_WINDOW_DAYS} days after your last completed clean at the same property; booking before that clean also counts.`;
 export const ONE_OFFER_RULE =
-  'Only one offer applies per clean. The rebook discount does not combine with any other offer, private rate or giveaway credit. Credits apply to future bookings only and cannot be exchanged for cash.';
+  'Only one offer applies per clean. The rebook discount does not combine with any other offer, private rate or giveaway prize. Prizes cannot be exchanged for cash.';
