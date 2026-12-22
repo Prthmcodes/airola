@@ -35,3 +35,6 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/airola.uk/';
 export const INSTAGRAM_DM_URL = 'https://ig.me/m/airola.uk';
 // Google Business Profile, as a stable CID link (the maps.app.goo.gl share link resolves to this place).
 export const GOOGLE_BUSINESS_URL = 'https://www.google.com/maps?cid=422741872069117617';
+// Opens Google's own review form for the same profile.
+export const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ1TRK6oGl2EcRsQZdLH7h3QU';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/airola/';

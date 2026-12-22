@@ -30,6 +30,10 @@ export interface AreaPage {
   // Getting there and getting in
   access: string[];
   faq: { q: string; a: string }[];
+  // Set only where the owner has confirmed that Airola has worked there (confirmed 22 December 2026)
+  workedHere?: string;
+  // Neighbourhoods inside a wider area, each with its own public local facts
+  places?: { name: string; text: string }[];
   // Set only where a published review on /testimonials names this area
   hasReview?: boolean;
   // Slugs of nearby area pages to link to
@@ -129,6 +133,7 @@ export const AREA_PAGES = {
       { q: 'What happens if guests have had a party?', a: 'If we find damage, you hear about it straight away, with photos. If you already know the property needs more than a normal turnover, tell us before the clean so we can confirm the price and the time it needs.' },
       { q: 'Do you clean loft and warehouse apartments?', a: 'Yes. Tell us about anything unusual, such as a mezzanine bed, a ladder, bare brick or an untreated wood floor, so we can plan the clean and allow enough time.' },
     ],
+    workedHere: 'We have already worked in Shoreditch, and we take new hosts here.',
     hasReview: true,
     nearby: ['bethnal-green', 'central-london', 'bow'],
   }),
@@ -151,6 +156,7 @@ export const AREA_PAGES = {
       { q: 'Can you wash the linen at the flat?', a: 'Yes, if there is a washing machine and enough time between guests. We do not take laundry away or hire out linen, so most hosts keep at least one clean spare set in the flat.' },
       { q: 'Do you cover the streets between Bethnal Green and Shoreditch?', a: 'We cover both areas. Send us your postcode on WhatsApp and we confirm.' },
     ],
+    workedHere: 'Bethnal Green is one of the areas where Airola has already worked.',
     nearby: ['shoreditch', 'bow', 'central-london'],
   }),
   bow: area({
@@ -265,7 +271,7 @@ export const AREA_PAGES = {
     page: Page.AREA_CENTRAL_LONDON,
     name: 'Central London',
     region: 'Central London',
-    description: 'For short-lets from the City to Soho, with photo proof after every clean.',
+    description: 'Soho, Covent Garden, Bloomsbury and nearby, with photo proof.',
     intro: 'Airola covers short-lets in the centre as well as in the east, including the City, Clerkenwell, Bloomsbury, Covent Garden, Soho and Fitzrovia. Guests here pay more per night and notice more, so each turnover ends with a check and a set of photos.',
     properties: [
       'Central flats are often compact and awkward: a mansion-block apartment with a long corridor, a studio on the top floor of a Georgian house, or rooms above a shop or theatre. There is rarely a spare cupboard, so storage for clean linen and supplies needs planning.',
@@ -276,9 +282,18 @@ export const AREA_PAGES = {
       'Porters, shared front doors and listed buildings can all slow down entry. We need to know who holds the key, whether contractors have to sign in, and whether there are quiet hours for a vacuum cleaner. With check-out at 11am and check-in at 3pm, you have four hours in total, and access time comes out of that.',
     ],
     faq: [
-      { q: 'Which parts of Central London do you cover?', a: 'We cover the City, Clerkenwell, Bloomsbury, Covent Garden, Soho, Fitzrovia and nearby streets. Send us your postcode on WhatsApp and we confirm before you book.' },
+      { q: 'Which parts of Central London do you cover?', a: 'We cover the City, Clerkenwell, Bloomsbury, Covent Garden, Soho and Fitzrovia. For anywhere else in the centre, ask us first. Send us your postcode on WhatsApp and we confirm before you book.' },
       { q: 'Do prices go up in the centre?', a: `Our prices start from the same £${tierPrice('standard')} for a 1-bedroom Standard Turnover. We confirm your exact price before we clean, once we know the address and access.` },
       { q: 'There is no room to store linen in my flat. What can I do?', a: 'We need clean linen at the property, as we do not hire it out. A vacuum bag under the bed or a lockable box in a hall cupboard is usually enough for one spare set.' },
+    ],
+    workedHere: 'We have already worked in Clerkenwell, Bloomsbury, Covent Garden, Soho and Fitzrovia.',
+    places: [
+      { name: 'City of London', text: 'The Square Mile has far more offices than homes, so short-lets are mostly flats in managed blocks and small developments. Streets are busy on weekdays and quiet at weekends. Liverpool Street, Moorgate and Bank stations are all inside it, and the City of London Corporation is the local authority.' },
+      { name: 'Clerkenwell', text: 'Former workshops and warehouses here have become loft-style flats, next to Georgian terraces and newer blocks. Farringdon station has the Elizabeth line, Thameslink and three Underground lines. Most of the area is in Islington, with the western edge in Camden.' },
+      { name: 'Bloomsbury', text: 'Garden squares, Georgian townhouses and large mansion blocks surround the British Museum and the university buildings. Expect shared entrances, long corridors and, in some blocks, a porter. Russell Square is on the Piccadilly line.' },
+      { name: 'Covent Garden', text: 'Flats sit above shops, restaurants and theatres, and several streets near the Piazza are for pedestrians only at busy times. A clean is easier to reach on foot than by car, so tell us which door to use and where rubbish goes.' },
+      { name: 'Soho', text: 'Homes are often small, on upper floors and close to bars that stay open late. Guests tend to be out in the evening and leave in a hurry in the morning. Tottenham Court Road station has the Elizabeth, Central and Northern lines.' },
+      { name: 'Fitzrovia', text: 'This quieter area between Oxford Street and Euston Road mixes period conversions, mansion flats and new developments. It is split between Westminster and Camden, so check which council sets the rubbish and parking rules for your street.' },
     ],
     nearby: ['shoreditch', 'bethnal-green', 'canary-wharf'],
   }),

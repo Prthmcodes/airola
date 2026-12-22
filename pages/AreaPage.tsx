@@ -46,9 +46,10 @@ const AreaPage: React.FC<AreaPageProps> = ({ area, onNavigate }) => {
         }}
       />
       <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">Airbnb Turnover Cleaning in {area.name}</h1>
-      <p className="text-lg text-slate-700 leading-relaxed mb-12">
-        {area.intro}
-      </p>
+      <div className="text-lg text-slate-700 leading-relaxed mb-12 space-y-3">
+        <p>{area.intro}</p>
+        {area.workedHere && <p>{area.workedHere}</p>}
+      </div>
 
       <section className="mb-12">
         <h2 className="text-2xl font-bold text-slate-900 mb-4">Short-let properties in {area.name}</h2>
@@ -56,6 +57,18 @@ const AreaPage: React.FC<AreaPageProps> = ({ area, onNavigate }) => {
           <p key={text} className="text-slate-700 leading-relaxed mb-3">{text}</p>
         ))}
       </section>
+
+      {area.places && (
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold text-slate-900 mb-6">Where we clean in {area.name}</h2>
+          {area.places.map(place => (
+            <div key={place.name} className="mb-6 last:mb-0">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">{place.name}</h3>
+              <p className="text-slate-700 leading-relaxed">{place.text}</p>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="mb-12">
         <h2 className="text-2xl font-bold text-slate-900 mb-4">Access and travel</h2>

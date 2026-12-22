@@ -24,6 +24,7 @@ const ContactPage: React.FC = () => {
             <div>
               <p className="text-xs font-black text-slate-500 uppercase tracking-[0.05em]">Phone</p>
               <p className="font-bold text-slate-900 group-hover:text-[rgb(45,110,95)]">+44 7925 123219</p>
+              <p className="text-sm text-slate-600">Open 24 hours, every day</p>
             </div>
           </a>
           <a href="https://wa.me/447925123219" target="_blank" rel="noopener noreferrer" className="flex items-center p-4 bg-slate-50 rounded-2xl hover:bg-[rgb(235,247,244)] transition-colors group">

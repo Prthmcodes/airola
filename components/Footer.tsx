@@ -1,7 +1,7 @@
 import React from 'react';
 import { Page } from '../types';
 import RouteLink from './RouteLink';
-import { isGiveawayOpen } from '../config/promos';
+import { isGiveawayOpen, INSTAGRAM_URL, LINKEDIN_URL } from '../config/promos';
 
 const Footer: React.FC<{ onNavigate: (page: Page) => void }> = ({ onNavigate }) => {
   // Real links (<a href>) so crawlers can follow them
@@ -54,6 +54,8 @@ const Footer: React.FC<{ onNavigate: (page: Page) => void }> = ({ onNavigate }) 
               <li><a href="mailto:contact@airola.co.uk" className="inline-flex items-center min-h-[44px] lg:min-h-0 lg:inline hover:text-white transition-colors">contact@airola.co.uk</a></li>
               <li><a href="tel:+447925123219" className="inline-flex items-center min-h-[44px] lg:min-h-0 lg:inline hover:text-white transition-colors">+44 7925 123219</a></li>
               <li><a href="https://wa.me/447925123219" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] lg:min-h-0 lg:inline hover:text-white transition-colors">WhatsApp us</a></li>
+              <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] lg:min-h-0 lg:inline hover:text-white transition-colors">Instagram<span className="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] lg:min-h-0 lg:inline hover:text-white transition-colors">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>
               <li>East London (Stratford), UK</li>
             </ul>
           </div>

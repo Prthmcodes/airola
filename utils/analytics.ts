@@ -16,6 +16,8 @@ const contactEvent = (href: string): string | null => {
   if (href.startsWith('tel:')) return 'Call click';
   if (href.startsWith('mailto:')) return 'Email click';
   if (href.startsWith('https://ig.me/') || href.startsWith('https://www.instagram.com/')) return 'Instagram click';
+  if (href.startsWith('https://www.linkedin.com/')) return 'LinkedIn click';
+  if (href.startsWith('https://search.google.com/local/writereview')) return 'Google review click';
   return null;
 };
 
