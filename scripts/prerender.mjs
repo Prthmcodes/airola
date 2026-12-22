@@ -33,14 +33,25 @@ const ROUTES = [
   '/blog/photo-proof-after-cleaning-airbnb',
   '/blog/what-is-an-airbnb-turnover',
   '/blog/airbnb-cleaning-fee',
+  '/for-property-managers',
+  '/areas/stratford',
+  '/areas/canary-wharf',
+  '/areas/royal-wharf',
+  '/areas/shoreditch',
+  '/areas/bethnal-green',
+  '/areas/mile-end',
+  '/areas/bow',
+  '/areas/canning-town',
+  '/areas/manor-park',
+  '/areas/ilford',
+  '/areas/goodmayes',
+  '/areas/central-london',
 ];
 
-// Public but noindex. Area pages stay here until config/areas.ts has no [CONFIRM] left; the build fails if one
-// becomes indexable, so it gets moved to ROUTES (and the sitemap) on purpose.
+// Public but noindex. The build fails if one becomes indexable, so it gets moved to ROUTES (and the sitemap) on purpose.
 // Never add /dashboard, /admin, /admin/team or /add-property: they need a signed-in session.
 const NOINDEX_ROUTES = [
   '/login', '/quote/review', '/thanks', '/giveaway/entered',
-  '/areas/stratford', '/areas/canary-wharf', '/areas/royal-wharf',
   '/404',
 ];
 // Indexable only while a giveaway is open (config/routes.ts sets noindex from config/promos.ts), so either robots

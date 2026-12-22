@@ -3,6 +3,7 @@ import { Testimonial } from '../types';
 import { db } from '../db';
 import TestimonialCard from '../components/TestimonialCard';
 import TestimonialForm from '../components/TestimonialForm';
+import { GOOGLE_REVIEW_URL } from '../config/promos';
 import TestimonialPreview, { isSamplePreview } from '../components/TestimonialPreview';
 
 // The summary line only appears once there are enough reviews for an average to mean something.
@@ -27,7 +28,7 @@ const TestimonialsPage: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 py-16">
       <header className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">What East London hosts say</h1>
+        <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">What London hosts say</h1>
         <p className="text-lg text-slate-700">Honest reviews from hosts we've cleaned for.</p>
         {count >= SUMMARY_MIN_REVIEWS && (
           <p className="mt-4 text-lg font-bold text-slate-900">
@@ -64,6 +65,12 @@ const TestimonialsPage: React.FC = () => {
       <section aria-labelledby="leave-review-heading" className="max-w-2xl mx-auto">
         <h2 id="leave-review-heading" className="text-2xl md:text-3xl font-black text-slate-900 mb-6 text-center">Leave a review</h2>
         <TestimonialForm />
+        <p className="mt-8 text-center text-slate-700">
+          Have we cleaned for you? You can also{' '}
+          <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-[#2D6E5F] underline underline-offset-2 hover:text-[#245A4E]">
+            review us on Google<span className="sr-only"> (opens in a new tab)</span>
+          </a>. Good or bad, an honest review helps other hosts.
+        </p>
       </section>
     </div>
   );

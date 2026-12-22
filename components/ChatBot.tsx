@@ -91,9 +91,9 @@ const ChatBot: React.FC<ChatBotProps> = ({ onNavigate }) => {
       );
       return;
     }
-    if (/(where|area|location|cover|stratford|canary|wharf|hackney|bow|leyton|mile end|canning)/.test(q)) {
+    if (/(where|area|location|cover|stratford|canary|wharf|hackney|bow|leyton|shoreditch|bethnal|ilford|goodmayes|manor park|central|mile end|canning)/.test(q)) {
       bot(
-        `We're East London based and cover ${AREAS}. Close by but not listed? Message us — we can usually help.`,
+        `We're East London based and cover East and Central London, including ${AREAS}. Close by but not listed? Message us — we can usually help.`,
         ['Pricing', 'Talk to a human', 'Get a quote']
       );
       return;

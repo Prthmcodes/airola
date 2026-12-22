@@ -1,11 +1,14 @@
 import React from 'react';
 import { REBOOK_RULE, REBOOK_DETAIL, ONE_OFFER_RULE } from '../config/pricing';
 
+// Change this by hand whenever the wording below changes. Never work it out from today's date.
+const LAST_UPDATED = '22 December 2026';
+
 const LegalPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto px-4 py-16 text-slate-700">
       <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">Privacy, Terms &amp; Cookies</h1>
-      <p className="text-slate-600 mb-12">Last updated: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+      <p className="text-slate-600 mb-12">Last updated: {LAST_UPDATED}</p>
 
       <section className="mb-12">
         <h2 className="text-2xl font-bold text-slate-900 mb-4">Privacy Policy</h2>
@@ -23,6 +26,14 @@ const LegalPage: React.FC = () => {
           team members have access to it. Cleaning staff receive only the details
           needed to complete a job.
         </p>
+        <h3 className="text-lg font-bold text-slate-900 mb-2">Our lawful basis</h3>
+        <p className="mb-2 leading-relaxed">UK data protection law requires a lawful basis for each use of your information. Ours are:</p>
+        <ul className="list-disc pl-6 space-y-2 mb-4 leading-relaxed">
+          <li><strong>Contract:</strong> to give you a quote you asked for, and to arrange, carry out and invoice your cleans.</li>
+          <li><strong>Legitimate interests:</strong> to answer general enquiries, keep our service secure and deal with complaints or claims.</li>
+          <li><strong>Consent:</strong> to send you offers, and to publish a review you submit. You can withdraw consent at any time by emailing us.</li>
+          <li><strong>Legal obligation:</strong> to keep the records that tax law requires.</li>
+        </ul>
         <p className="mb-4 leading-relaxed">
           Under UK GDPR you have the right to access, correct, or request deletion of your personal data at any time.
           To exercise these rights, email <a href="mailto:contact@airola.co.uk" className="text-[#2D6E5F] font-bold hover:underline">contact@airola.co.uk</a> and
@@ -48,7 +59,10 @@ const LegalPage: React.FC = () => {
           The winner's name will only be published with their permission. We reserve the right to decline service
           for properties that cannot be verified.
         </p>
-        {/* [CONFIRM: active public liability policy] */}
+        <p className="mb-4 leading-relaxed">
+          First-Clean Guarantee: if your first clean with us is not guest-ready, call, message or email us within
+          24 hours of the clean and we will come back and re-clean the affected areas free.
+        </p>
         <p className="mb-4 leading-relaxed">
           Airola is fully insured. Any damage claims must be reported within 48 hours of the completed clean.
         </p>

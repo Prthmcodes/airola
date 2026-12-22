@@ -11,6 +11,9 @@ export const GIVEAWAY_CAMPAIGN = 'giveaway-2026-12';
 export const GIVEAWAY_PROMOTER = 'Nandni Thakur trading as Airola, 44 Aylmer Road, Dagenham, RM8 3LP, United Kingdom, contact@airola.co.uk';
 export const GIVEAWAY_DRAW_METHOD = 'a random draw from all valid entries, made with a computer random-number generator';
 export const GIVEAWAY_PRIZE_VALID_DAYS = 60;
+// Eligible areas, fixed when this giveaway opened. Not SERVICE_AREAS: the entry terms must not change while it runs.
+export const GIVEAWAY_AREAS = ['Stratford', 'Royal Wharf', 'Canary Wharf', 'Canning Town', 'Hackney Wick', 'Bow', 'Mile End', 'Leyton'] as const;
+export const GIVEAWAY_AREAS_TEXT = `${GIVEAWAY_AREAS.slice(0, -1).join(', ')} and ${GIVEAWAY_AREAS[GIVEAWAY_AREAS.length - 1]}`;
 
 export const isGiveawayOpen = (now = new Date()) =>
   now >= GIVEAWAY_STARTS_AT && now <= GIVEAWAY_ENDS_AT;
@@ -32,3 +35,6 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/airola.uk/';
 export const INSTAGRAM_DM_URL = 'https://ig.me/m/airola.uk';
 // Google Business Profile, as a stable CID link (the maps.app.goo.gl share link resolves to this place).
 export const GOOGLE_BUSINESS_URL = 'https://www.google.com/maps?cid=422741872069117617';
+// Opens Google's own review form for the same profile.
+export const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ1TRK6oGl2EcRsQZdLH7h3QU';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/airola/';

@@ -13,13 +13,14 @@ import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import NotFound from './pages/NotFound';
 import AreaPage from './pages/AreaPage';
+import PropertyManagersPage from './pages/PropertyManagersPage';
 import TestimonialsPage from './pages/TestimonialsPage';
 import BlogIndex from './pages/BlogIndex';
 import BlogPost from './pages/BlogPost';
 import { BLOG_POSTS } from './content/blog';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PAGE_META, canonicalUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from './config/routes';
-import { AREA_PAGES } from './config/areas';
+import { ALL_AREA_PAGES } from './config/areas';
 import { loadQuoteDraft, saveQuoteDraft } from './utils/quoteSafety';
 import { tierPrice, firstCleanTotal } from './config/pricing';
 import Navbar from './components/Navbar';
@@ -266,6 +267,8 @@ const App: React.FC = () => {
   const renderPage = () => {
     const blogPost = BLOG_POSTS.find(p => p.page === currentPage);
     if (blogPost) return <BlogPost post={blogPost} onNavigate={navigate} />;
+    const areaPage = ALL_AREA_PAGES.find(a => a.page === currentPage);
+    if (areaPage) return <AreaPage area={areaPage} onNavigate={navigate} />;
     switch (currentPage) {
       case Page.LANDING: return <LandingPage onNavigate={navigate} />;
       case Page.LOGIN: return user.isLoggedIn
@@ -289,9 +292,7 @@ const App: React.FC = () => {
       case Page.NOT_FOUND: return <NotFound onNavigate={navigate} />;
       case Page.TESTIMONIALS: return <TestimonialsPage />;
       case Page.BLOG: return <BlogIndex onNavigate={navigate} />;
-      case Page.AREA_STRATFORD: return <AreaPage area={AREA_PAGES.stratford} onNavigate={navigate} />;
-      case Page.AREA_CANARY_WHARF: return <AreaPage area={AREA_PAGES['canary-wharf']} onNavigate={navigate} />;
-      case Page.AREA_ROYAL_WHARF: return <AreaPage area={AREA_PAGES['royal-wharf']} onNavigate={navigate} />;
+      case Page.PROPERTY_MANAGERS: return <PropertyManagersPage onNavigate={navigate} />;
       default: return <LandingPage onNavigate={navigate} />;
     }
   };

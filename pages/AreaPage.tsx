@@ -2,7 +2,7 @@ import React from 'react';
 import { Camera, Check } from 'lucide-react';
 import { Page } from '../types';
 import RouteLink from '../components/RouteLink';
-import { AreaPage as AreaPageData, AREA_PAGES, AREA_PAGE_IDS, isPlaceholder } from '../config/areas';
+import { AreaPage as AreaPageData, areaPageBySlug } from '../config/areas';
 import JsonLd from '../components/JsonLd';
 import { SITE_URL, canonicalUrl } from '../config/routes';
 import { TIER_NAMES, tierPrice, EXTRA_BEDROOM, REBOOK_RULE } from '../config/pricing';
@@ -24,15 +24,14 @@ const GUIDES = [
   { page: Page.BLOG_CHECKLIST, label: 'What should an Airbnb turnover clean include?' },
 ];
 
-const LINK = 'font-bold text-[#2D6E5F] underline underline-offset-2 hover:text-[#245A4E]';
+const LINK = 'text-left font-bold text-[#2D6E5F] underline underline-offset-2 hover:text-[#245A4E]';
 
 const AreaPage: React.FC<AreaPageProps> = ({ area, onNavigate }) => {
-  const neighbours = (Object.keys(AREA_PAGES) as (keyof typeof AREA_PAGES)[])
-    .filter(slug => slug !== area.slug)
-    .map(slug => ({ page: AREA_PAGE_IDS[slug], name: AREA_PAGES[slug].name }));
-
-  // Area-specific details only appear once they've been confirmed (see config/areas.ts).
-  const localDetails = [area.local.propertyTypes, area.local.checkInNorms].filter(text => !isPlaceholder(text));
+  const neighbours = area.nearby.map(slug => {
+    const a = areaPageBySlug(slug);
+    if (!a) throw new Error(`Nearby area page not found: ${slug}`);
+    return a;
+  });
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
@@ -47,19 +46,36 @@ const AreaPage: React.FC<AreaPageProps> = ({ area, onNavigate }) => {
         }}
       />
       <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">Airbnb Turnover Cleaning in {area.name}</h1>
-      <p className="text-lg text-slate-700 leading-relaxed mb-12">
-        Airola does turnover cleaning for Airbnb and short-let hosts in {area.name} and across East London. We clean,
-        restock and send you photo proof after every job, so your listing is guest-ready before check-in.
-      </p>
+      <div className="text-lg text-slate-700 leading-relaxed mb-12 space-y-3">
+        <p>{area.intro}</p>
+        {area.workedHere && <p>{area.workedHere}</p>}
+      </div>
 
-      {localDetails.length > 0 && (
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">Short-let properties in {area.name}</h2>
+        {area.properties.map(text => (
+          <p key={text} className="text-slate-700 leading-relaxed mb-3">{text}</p>
+        ))}
+      </section>
+
+      {area.places && (
         <section className="mb-12">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">Turnovers in {area.name}</h2>
-          {localDetails.map(text => (
-            <p key={text} className="text-slate-700 leading-relaxed mb-3">{text}</p>
+          <h2 className="text-2xl font-bold text-slate-900 mb-6">Where we clean in {area.name}</h2>
+          {area.places.map(place => (
+            <div key={place.name} className="mb-6 last:mb-0">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">{place.name}</h3>
+              <p className="text-slate-700 leading-relaxed">{place.text}</p>
+            </div>
           ))}
         </section>
       )}
+
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">Access and travel</h2>
+        {area.access.map(text => (
+          <p key={text} className="text-slate-700 leading-relaxed mb-3">{text}</p>
+        ))}
+      </section>
 
       <section className="mb-12">
         <h2 className="text-2xl font-bold text-slate-900 mb-6">Services and prices</h2>
@@ -95,12 +111,28 @@ const AreaPage: React.FC<AreaPageProps> = ({ area, onNavigate }) => {
         </p>
       </section>
 
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold text-slate-900 mb-6">{area.name} questions answered</h2>
+        {area.faq.map(item => (
+          <div key={item.q} className="mb-6 last:mb-0">
+            <h3 className="text-lg font-bold text-slate-900 mb-2">{item.q}</h3>
+            <p className="text-slate-700 leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+        {area.hasReview && (
+          <p className="mt-6 text-slate-700">
+            One of our reviews is from {area.name}.{' '}
+            <RouteLink page={Page.TESTIMONIALS} onNavigate={onNavigate} className={`inline ${LINK}`}>Read what hosts say</RouteLink>.
+          </p>
+        )}
+      </section>
+
       <section className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
           <h2 className="text-xl font-bold text-slate-900 mb-3">Nearby areas we cover</h2>
           <ul className="space-y-2 text-slate-700">
             {neighbours.map(n => (
-              <li key={n.name}>
+              <li key={n.slug}>
                 <RouteLink page={n.page} onNavigate={onNavigate} className={LINK}>Airbnb turnover cleaning in {n.name}</RouteLink>
               </li>
             ))}
@@ -114,6 +146,9 @@ const AreaPage: React.FC<AreaPageProps> = ({ area, onNavigate }) => {
                 <RouteLink page={g.page} onNavigate={onNavigate} className={LINK}>{g.label}</RouteLink>
               </li>
             ))}
+            <li>
+              <RouteLink page={Page.BLOG} onNavigate={onNavigate} className={LINK}>All guides for hosts</RouteLink>
+            </li>
           </ul>
         </div>
       </section>
@@ -124,6 +159,9 @@ const AreaPage: React.FC<AreaPageProps> = ({ area, onNavigate }) => {
         </RouteLink>
         <RouteLink page={Page.PRICING} onNavigate={onNavigate} className="px-8 py-4 bg-white text-slate-900 border border-slate-200 rounded-2xl font-bold text-lg hover:border-[#2D6E5F] transition-colors">
           See packages and prices
+        </RouteLink>
+        <RouteLink page={Page.CONTACT} onNavigate={onNavigate} className="px-4 py-4 text-[#2D6E5F] font-bold text-lg underline underline-offset-4 hover:text-[#245A4E]">
+          Ask us a question
         </RouteLink>
       </div>
     </div>

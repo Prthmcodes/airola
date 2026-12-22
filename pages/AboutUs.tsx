@@ -32,10 +32,10 @@ const AboutUs: React.FC<AboutUsProps> = ({ onNavigate }) => {
                 Built for Hosts Who Value <span className="text-[#2D6E5F]">Peace of Mind</span>
               </p>
               <p className="text-lg text-slate-600 leading-relaxed font-medium mb-6">
-                Airola was created to remove the stress from short-let turnovers in East London. We focus on reliability, clear pricing and photo proof after every clean. Whether you host one property or several, we make turnovers easy.
+                Airola is a small London team that does one thing: turnover cleaning for Airbnb and short-let properties. Between one guest leaving and the next arriving, we clean, make the beds with your clean linen, check for damage and low stock, and send you photos on WhatsApp. We work across East and Central London.
               </p>
               <div className="flex items-center text-slate-600 font-bold text-sm mb-10">
-                <MapPin className="w-4 h-4 mr-2 text-[rgb(61,141,122)]" /> Stratford · Royal Wharf · Canary Wharf and nearby
+                <MapPin className="w-4 h-4 mr-2 text-[rgb(61,141,122)]" /> Based in East London, covering East and Central London
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
                 <RouteLink page={Page.QUOTE} onNavigate={onNavigate} className="px-8 py-4 bg-[#2D6E5F] text-white rounded-2xl font-bold text-lg hover:bg-[#245A4E] transition-all shadow-xl flex items-center justify-center">

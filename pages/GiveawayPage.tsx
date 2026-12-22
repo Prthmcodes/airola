@@ -8,7 +8,7 @@ import {
   GIVEAWAY_STARTS_AT, GIVEAWAY_ENDS_AT, GIVEAWAY_PROMOTER, GIVEAWAY_DRAW_METHOD, GIVEAWAY_PRIZE_VALID_DAYS,
   GIVEAWAY_CAMPAIGN, INSTAGRAM_URL, INSTAGRAM_HANDLE, isGiveawayOpen, formatUkDate,
 } from '../config/promos';
-import { SERVICE_AREAS, SERVICE_AREAS_TEXT } from '../config/areas';
+import { GIVEAWAY_AREAS, GIVEAWAY_AREAS_TEXT } from '../config/promos';
 import { TIER_NAMES, tierPrice } from '../config/pricing';
 import { whatsappWithText } from '../components/ContactOptions';
 
@@ -23,9 +23,9 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const OPENS = formatUkDate(GIVEAWAY_STARTS_AT);
 const CLOSES = formatUkDate(GIVEAWAY_ENDS_AT);
 
-// Eligible areas: the areas Airola serves, from config/areas.ts.
-const AREAS: readonly string[] = SERVICE_AREAS;
-const AREAS_TEXT = SERVICE_AREAS_TEXT;
+// Eligible areas for this giveaway, from config/promos.ts.
+const AREAS: readonly string[] = GIVEAWAY_AREAS;
+const AREAS_TEXT = GIVEAWAY_AREAS_TEXT;
 
 // The prize: one free 1-bed Standard Turnover. For a larger property it is worth this much off a Standard Turnover.
 const PRIZE_VALUE = tierPrice('standard', 1);
@@ -297,10 +297,10 @@ export const GiveawayPage: React.FC<GiveawayPageProps> = ({ onNavigate }) => {
           <ol className="list-decimal pl-10 pr-6 sm:pr-8 pb-8 space-y-3 text-sm text-slate-700 leading-relaxed">
             <li>Promoter: {GIVEAWAY_PROMOTER}.</li>
             <li>How to enter: complete the entry form on this page. Entry is free. No purchase or payment is needed at any stage. One entry per person.</li>
-            <li>Who can enter: UK residents aged 18 or over who host an Airbnb or short-let in an area Airola serves ({AREAS_TEXT}). People who work for Airola and their households cannot enter.</li>
+            <li>Who can enter: UK residents aged 18 or over who host an Airbnb or short-let in one of these areas: {AREAS_TEXT}. People who work for Airola and their households cannot enter.</li>
             <li>The giveaway opens {OPENS} and closes {CLOSES}, UK time. Entries received outside these times are not accepted.</li>
             <li>Prize, for one winner: one free {TIER_NAMES.standard} for a 1-bedroom property, worth £{PRIZE_VALUE}. If the winner's property has more bedrooms, the prize is £{PRIZE_VALUE} off the price of one {TIER_NAMES.standard}, and the winner pays the rest.</li>
-            <li>The prize is claimed when the winner books a clean with Airola, within {GIVEAWAY_PRIZE_VALID_DAYS} days of being notified. The property must be in an area Airola serves ({AREAS_TEXT}). There is no cash alternative. Prizes cannot be combined with other offers, including the rebook discount, or transferred.</li>
+            <li>The prize is claimed when the winner books a clean with Airola, within {GIVEAWAY_PRIZE_VALID_DAYS} days of being notified. The property must be in one of these areas: {AREAS_TEXT}. There is no cash alternative. Prizes cannot be combined with other offers, including the rebook discount, or transferred.</li>
             <li>The winner is chosen by {GIVEAWAY_DRAW_METHOD}. The draw takes place within 7 days of the closing date.</li>
             <li>The winner is contacted by email or phone within 3 days of the draw and have 7 days to reply. If the winner does not reply within 7 days, another winner is drawn.</li>
             <li>The winner's name is not published without their consent. The winner's name is available on request by emailing contact@airola.co.uk.</li>

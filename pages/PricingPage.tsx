@@ -29,7 +29,7 @@ const PRICING_SCHEMA = {
   name: 'Airbnb turnover cleaning',
   serviceType: 'Short-let turnover cleaning',
   provider: { '@id': BUSINESS_ID },
-  areaServed: { '@type': 'Place', name: 'East London' },
+  areaServed: [{ '@type': 'Place', name: 'East London' }, { '@type': 'Place', name: 'Central London' }],
   url: `${SITE_URL}/pricing`,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -221,7 +221,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-3xl rounded-full"></div>
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 blur-3xl rounded-full"></div>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 transition-transform duration-700">Ready for a spotless property?</h2>
-            <p className="text-[rgb(235,247,244)] text-xl mb-12 max-w-2xl mx-auto">We keep East London listings guest ready, with photo proof after every clean. Your first clean could be this week.</p>
+            <p className="text-[rgb(235,247,244)] text-xl mb-12 max-w-2xl mx-auto">We keep London listings guest ready, with photo proof after every clean. Your first clean could be this week.</p>
             <RouteLink page={Page.QUOTE} onNavigate={onNavigate} className="px-10 py-5 bg-white text-[#2D6E5F] rounded-full font-bold text-lg hover:bg-[rgb(235,247,244)] transition-all flex items-center mx-auto hover:shadow-[0_0_20px_rgba(255,255,255,0.7)] hover:scale-105 active:scale-95">
               Get My Price <ArrowRight className="ml-2 w-5 h-5 transition-transform" />
             </RouteLink>
