@@ -20,6 +20,7 @@ export enum Page {
   AREA_ROYAL_WHARF = 'area_royal_wharf',
   AREA_SHOREDITCH = 'area_shoreditch',
   AREA_BETHNAL_GREEN = 'area_bethnal_green',
+  AREA_MILE_END = 'area_mile_end',
   AREA_BOW = 'area_bow',
   AREA_CANNING_TOWN = 'area_canning_town',
   AREA_MANOR_PARK = 'area_manor_park',

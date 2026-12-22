@@ -157,7 +157,7 @@ export const AREA_PAGES = {
       { q: 'Do you cover the streets between Bethnal Green and Shoreditch?', a: 'We cover both areas. Send us your postcode on WhatsApp and we confirm.' },
     ],
     workedHere: 'Bethnal Green is one of the areas where Airola has already worked.',
-    nearby: ['shoreditch', 'bow', 'central-london'],
+    nearby: ['shoreditch', 'mile-end', 'central-london'],
   }),
   bow: area({
     slug: 'bow',
@@ -179,7 +179,29 @@ export const AREA_PAGES = {
       { q: `Is a 3-bedroom house in Bow much more than a flat?`, a: `Each extra bedroom adds £${EXTRA_BEDROOM}. A Standard Turnover for a 3-bedroom house is £${tierPrice('standard', 3)}, compared with £${tierPrice('standard')} for a 1-bedroom flat.` },
     ],
     hasReview: true,
-    nearby: ['bethnal-green', 'stratford', 'canary-wharf'],
+    nearby: ['mile-end', 'bethnal-green', 'stratford'],
+  }),
+  'mile-end': area({
+    slug: 'mile-end',
+    page: Page.AREA_MILE_END,
+    name: 'Mile End',
+    description: 'Period terraces, estate flats and canalside homes in E1 and E3.',
+    intro: 'Mile End gives guests a direct Tube ride to both the West End and Stratford, with a long park and a canal on the doorstep. Airola turns the property round between bookings and sends photos when it is done.',
+    workedHere: 'Airola has already worked in Mile End, so this is not a new part of the map for us.',
+    properties: [
+      'Around Tredegar Square there are early Victorian terraces with tall windows and several floors. A few streets away you find post-war estates, and by the Regent\'s Canal there are newer apartment blocks. Sash windows, high ceilings and painted shutters gather dust that a quick wipe at eye level will miss.',
+      'Queen Mary University of London is on Mile End Road, so some visitors come for open days, conferences and graduations. Families then arrive together, and a sofa bed is often in use. If yours will be made up, tell us and leave the extra set of linen out.',
+    ],
+    access: [
+      'Mile End station has the Central, District and Hammersmith & City lines, and you can change between them across the same platform. The address may be E1 or E3 depending on the street, so check the full postcode before you send it to us.',
+      'Mile End Road is a busy main road where stopping is restricted. A side street is easier for unloading, and most of those have Tower Hamlets permit bays. If your entrance is on the canal towpath or behind a courtyard, a short video from the street to the door is the clearest guide.',
+    ],
+    faq: [
+      { q: 'Can you make up a sofa bed as well as the main bed?', a: 'Yes, if you tell us before the clean and there is clean linen for it at the property. We change the linen and make the beds in both packages.' },
+      { q: 'How soon should I report a problem with my first clean?', a: 'Within 24 hours of the clean. Call or message us, and if the property was not guest-ready we come back and re-clean the affected areas free.' },
+      { q: 'What would a 2-bedroom flat in Mile End cost with dishwashing added?', a: `A Standard Turnover for 2 bedrooms is £${tierPrice('standard', 2)}, and dishwashing is a £10 add-on, so £${tierPrice('standard', 2) + 10}. Premium includes it, at £${tierPrice('premium', 2)}.` },
+    ],
+    nearby: ['bow', 'bethnal-green', 'stratford'],
   }),
   'canning-town': area({
     slug: 'canning-town',
@@ -198,7 +220,7 @@ export const AREA_PAGES = {
     faq: [
       { q: 'How do you handle back-to-back one-night stays?', a: 'Send us the bookings as soon as they come in. Each stay is its own turnover, and any clean booked within 7 days of the last one at the same property gets 10% off.' },
       { q: 'Is there a minimum number of cleans?', a: 'No. There is no contract, so you can book one clean for a single event or arrange them as your calendar fills up.' },
-      { q: 'What if something is missed?', a: 'Message us with a photo. If your first clean with us is not guest-ready, our First-Clean Guarantee means we come back and clean the affected areas again free.' },
+      { q: 'What if something is missed?', a: 'Message us with a photo within 24 hours. If your first clean with us is not guest-ready, our First-Clean Guarantee means we come back and clean the affected areas again free.' },
     ],
     hasReview: true,
     nearby: ['royal-wharf', 'canary-wharf', 'stratford'],

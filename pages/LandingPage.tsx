@@ -587,7 +587,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </div>
             <div className="flex-grow">
               <h3 className="text-xl font-black text-slate-900 mb-1">First-Clean Guarantee</h3>
-              <p className="text-slate-600 font-medium">If your first clean isn't guest-ready, we come back and re-clean the affected areas free. That's how confident we are.</p>
+              <p className="text-slate-600 font-medium">If your first clean isn't guest-ready, we come back and re-clean the affected areas free. Just tell us within 24 hours of the clean.</p>
             </div>
             <RouteLink page={Page.QUOTE} onNavigate={onNavigate} className="shrink-0 px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-slate-800 transition-all">
               Try Us Risk-Free

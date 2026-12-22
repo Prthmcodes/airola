@@ -39,6 +39,7 @@ const ROUTES = [
   '/areas/royal-wharf',
   '/areas/shoreditch',
   '/areas/bethnal-green',
+  '/areas/mile-end',
   '/areas/bow',
   '/areas/canning-town',
   '/areas/manor-park',

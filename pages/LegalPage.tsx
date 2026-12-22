@@ -60,8 +60,8 @@ const LegalPage: React.FC = () => {
           for properties that cannot be verified.
         </p>
         <p className="mb-4 leading-relaxed">
-          First-Clean Guarantee: if your first clean with us is not guest-ready, call, message or email us and we will
-          come back and re-clean the affected areas free.
+          First-Clean Guarantee: if your first clean with us is not guest-ready, call, message or email us within
+          24 hours of the clean and we will come back and re-clean the affected areas free.
         </p>
         <p className="mb-4 leading-relaxed">
           Airola is fully insured. Any damage claims must be reported within 48 hours of the completed clean.

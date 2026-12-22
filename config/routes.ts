@@ -51,6 +51,7 @@ export const PAGE_META: Record<Page, PageMeta> = {
   [Page.AREA_ROYAL_WHARF]: AREA_PAGES['royal-wharf'].meta,
   [Page.AREA_SHOREDITCH]: AREA_PAGES['shoreditch'].meta,
   [Page.AREA_BETHNAL_GREEN]: AREA_PAGES['bethnal-green'].meta,
+  [Page.AREA_MILE_END]: AREA_PAGES['mile-end'].meta,
   [Page.AREA_BOW]: AREA_PAGES['bow'].meta,
   [Page.AREA_CANNING_TOWN]: AREA_PAGES['canning-town'].meta,
   [Page.AREA_MANOR_PARK]: AREA_PAGES['manor-park'].meta,
