@@ -34,7 +34,7 @@ if (!submit) {
   const keyLocation = `https://${HOST}/${key}.txt`;
   const live = await fetch(keyLocation);
   if (!live.ok || (await live.text()).trim() !== key) throw new Error(`Key file is not live at ${keyLocation}: deploy first`);
-  const res = await fetch('https://api.indexnow.org/indexnow', {
+  const res = await fetch('https://www.bing.com/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host: HOST, key, keyLocation, urlList }),
