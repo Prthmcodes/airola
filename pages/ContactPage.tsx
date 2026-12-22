@@ -1,4 +1,5 @@
 import React from 'react';
+import { SERVICE_AREAS_TEXT } from '../config/areas';
 import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 
 const ContactPage: React.FC = () => {
@@ -36,7 +37,7 @@ const ContactPage: React.FC = () => {
             <MapPin className="w-6 h-6 mr-4 text-[rgb(61,141,122)]" />
             <div>
               <p className="text-xs font-black text-slate-500 uppercase tracking-[0.05em]">Service Area</p>
-              <p className="font-bold text-slate-900">East London: Stratford, Royal Wharf, Canary Wharf and nearby</p>
+              <p className="font-bold text-slate-900">East and Central London, including {SERVICE_AREAS_TEXT}</p>
             </div>
           </div>
         </div>

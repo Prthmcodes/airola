@@ -131,6 +131,13 @@ const BlogPost: React.FC<BlogPostProps> = ({ post, onNavigate }) => {
         ))}
       </section>
 
+      <p className="mt-10 text-slate-700 leading-relaxed">
+        Need a turnover cleaned?{' '}
+        <RouteLink page={Page.QUOTE} onNavigate={onNavigate} className={LINK_CLASS}>Get your price in 60 seconds</RouteLink>
+        {' '}or{' '}
+        <RouteLink page={Page.CONTACT} onNavigate={onNavigate} className={LINK_CLASS}>contact Airola</RouteLink>.
+      </p>
+
       <nav aria-labelledby="blog-related-heading" className="mt-12">
         <h2 id="blog-related-heading" className="text-2xl font-bold text-slate-900 mb-4">Keep reading</h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">

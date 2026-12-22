@@ -11,6 +11,9 @@ export const GIVEAWAY_CAMPAIGN = 'giveaway-2026-12';
 export const GIVEAWAY_PROMOTER = 'Nandni Thakur trading as Airola, 44 Aylmer Road, Dagenham, RM8 3LP, United Kingdom, contact@airola.co.uk';
 export const GIVEAWAY_DRAW_METHOD = 'a random draw from all valid entries, made with a computer random-number generator';
 export const GIVEAWAY_PRIZE_VALID_DAYS = 60;
+// Eligible areas, fixed when this giveaway opened. Not SERVICE_AREAS: the entry terms must not change while it runs.
+export const GIVEAWAY_AREAS = ['Stratford', 'Royal Wharf', 'Canary Wharf', 'Canning Town', 'Hackney Wick', 'Bow', 'Mile End', 'Leyton'] as const;
+export const GIVEAWAY_AREAS_TEXT = `${GIVEAWAY_AREAS.slice(0, -1).join(', ')} and ${GIVEAWAY_AREAS[GIVEAWAY_AREAS.length - 1]}`;
 
 export const isGiveawayOpen = (now = new Date()) =>
   now >= GIVEAWAY_STARTS_AT && now <= GIVEAWAY_ENDS_AT;

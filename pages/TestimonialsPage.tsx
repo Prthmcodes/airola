@@ -27,7 +27,7 @@ const TestimonialsPage: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 py-16">
       <header className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">What East London hosts say</h1>
+        <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">What London hosts say</h1>
         <p className="text-lg text-slate-700">Honest reviews from hosts we've cleaned for.</p>
         {count >= SUMMARY_MIN_REVIEWS && (
           <p className="mt-4 text-lg font-bold text-slate-900">

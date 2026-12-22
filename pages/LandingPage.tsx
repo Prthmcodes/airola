@@ -8,7 +8,7 @@ import { GIVEAWAY_ENDS_AT, isGiveawayOpen, formatUkDate, INSTAGRAM_URL, INSTAGRA
 import { REBOOK_RULE, REBOOK_DETAIL, ONE_OFFER_RULE, EXTRA_BEDROOM, TIER_NAMES, tierPrice } from '../config/pricing';
 import IllustrativeLabel from '../components/IllustrativeLabel';
 import { SITE_IMAGES } from '../config/images';
-import { areaPageFor, SERVICE_AREAS } from '../config/areas';
+import { areaPageFor, SERVICE_AREAS, SERVICE_AREAS_TEXT } from '../config/areas';
 import SafeImage from '../components/SafeImage';
 import JsonLd from '../components/JsonLd';
 import TestimonialCard from '../components/TestimonialCard';
@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Where do you operate?",
-    a: "We're based in East London and focus on properties around Stratford, Royal Wharf, Canary Wharf and nearby areas. Keeping our patch small is how we stay fast and reliable."
+    a: `We cover East and Central London, including ${SERVICE_AREAS_TEXT}. Not sure we reach you? Send us your postcode on WhatsApp.`
   },
   {
     q: "How does turnover scheduling work?",
@@ -139,7 +139,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             )}
           </p>
           <p className="text-lg sm:text-xl text-slate-100 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed opacity-90 animate-fade-up fade-delay-1">
-            Turnover cleaning for Airbnb hosts in East London. We clean, restock and send you photo proof after every job, so you never stress about check-in day again.
+            Turnover cleaning for Airbnb hosts in East and Central London. We clean, restock and send you photo proof after every job, so you never stress about check-in day again.
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 animate-fade-up fade-delay-2">
             <RouteLink page={Page.QUOTE} onNavigate={onNavigate} className="w-full sm:w-auto px-8 py-4 bg-[#2D6E5F] text-white rounded-full font-bold text-lg hover:bg-[#245A4E] transition-all duration-300 shadow-xl hover:shadow-[0_0_20px_rgba(172,216,206,0.7)] hover:scale-105 hover:-translate-y-1 active:scale-95">
@@ -157,7 +157,6 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
           <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-12 text-white/90 animate-fade-up fade-delay-3">
             <div className="flex items-center gap-3">
               <Shield className="w-5 h-5 text-[rgb(172,216,206)]" />
-              {/* [CONFIRM: active public liability policy] */}
               <span className="font-medium text-sm">Fully Insured</span>
             </div>
             <div className="flex items-center gap-3">
@@ -206,7 +205,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
               {
                 icon: House,
                 title: 'Airbnb turnovers only',
-                desc: 'Built for short-let hosts in East London. No domestic or office cleaning, just guest-ready resets.',
+                desc: 'Built for short-let hosts in East and Central London. No domestic or office cleaning, just guest-ready resets.',
               },
               {
                 icon: Clock,
@@ -364,7 +363,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 Made for<span className="text-[#2D6E5F]"> Hosts,</span> Not Households
               </h2>
               <p className="text-base text-slate-600 leading-relaxed font-medium mb-8">
-                We're not a regular cleaning company. Airola is built for short-let hosts in East London who need reliability, speed and consistency. No long contracts. No confusing pricing. Just clean, guest-ready homes with photo proof every time.
+                We're not a regular cleaning company. Airola is built for short-let hosts in East and Central London who need reliability, speed and consistency. No long contracts. No confusing pricing. Just clean, guest-ready homes with photo proof every time.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
                 <div className="p-4 rounded-2xl border border-transparent transition-all duration-300 group hover:bg-white hover:shadow-xl hover:shadow-[rgb(172,216,206)]/20">
@@ -551,7 +550,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
               Where We <span className="text-[#2D6E5F]">Work</span>
             </h2>
             <p className="text-slate-600 font-medium max-w-xl mx-auto">
-              We keep our patch small on purpose. Staying local is how we hit tight check-in windows, every time.
+              We are based in East London and cover East and Central London. Choose your area to see how turnovers work there.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3 mb-12">
@@ -578,6 +577,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             <RouteLink page={Page.BLOG} onNavigate={onNavigate} className="font-bold text-[#2D6E5F] underline underline-offset-2 hover:text-[#245A4E]">guides for Airbnb hosts</RouteLink>
             {' '}or{' '}
             <RouteLink page={Page.PRICING} onNavigate={onNavigate} className="font-bold text-[#2D6E5F] underline underline-offset-2 hover:text-[#245A4E]">see packages and prices</RouteLink>.
+            {' '}Look after several units? See{' '}
+            <RouteLink page={Page.PROPERTY_MANAGERS} onNavigate={onNavigate} className="font-bold text-[#2D6E5F] underline underline-offset-2 hover:text-[#245A4E]">turnover cleaning for property managers</RouteLink>.
           </p>
 
           <div className="bg-white rounded-[2rem] border border-[rgb(204,236,229)] shadow-md p-8 flex flex-col md:flex-row items-center gap-6 text-center md:text-left">

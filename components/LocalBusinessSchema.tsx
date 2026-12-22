@@ -8,13 +8,12 @@ import { INSTAGRAM_URL, GOOGLE_BUSINESS_URL } from '../config/promos';
 // Sitewide LocalBusiness, rendered on every page (so it is in each prerendered snapshot).
 // Areas, prices and profiles come from config, so they can't drift from the rest of the site.
 // No Review or AggregateRating markup: the site has no third-party reviews to mark up.
-// [CONFIRM: opening hours] Add openingHoursSpecification once hours are confirmed.
 export const LOCAL_BUSINESS_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': BUSINESS_ID,
   name: 'Airola',
-  description: 'Airbnb and short-let turnover cleaning in East London with photo proof after every clean.',
+  description: 'Airbnb and short-let turnover cleaning in East and Central London with photo proof after every clean.',
   url: SITE_URL,
   telephone: '+447925123219',
   email: 'contact@airola.co.uk',
@@ -27,7 +26,7 @@ export const LOCAL_BUSINESS_SCHEMA = {
     addressRegion: 'Greater London',
     addressCountry: 'GB',
   },
-  areaServed: SERVICE_AREAS.map(name => ({ '@type': 'Place', name: `${name}, London` })),
+  areaServed: SERVICE_AREAS.map(name => ({ '@type': 'Place', name: name.endsWith('London') ? name : `${name}, London` })),
   makesOffer: [
     {
       '@type': 'Offer',

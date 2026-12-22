@@ -9,7 +9,7 @@ const BlogIndex: React.FC<{ onNavigate: (page: Page) => void }> = ({ onNavigate 
   <div className="max-w-4xl mx-auto px-4 py-16">
     <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6">Airbnb hosting blog</h1>
     <p className="text-lg text-slate-700 leading-relaxed mb-12">
-      Practical guides for Airbnb and short-let hosts in East London: what turnover cleaning costs, what it should
+      Practical guides for Airbnb and short-let hosts in London: what turnover cleaning costs, what it should
       include, how long it takes, and how to keep same-day turnovers running smoothly.
     </p>
 

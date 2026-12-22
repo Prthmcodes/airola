@@ -11,8 +11,6 @@ import { Page } from '../types';
 import { TIER_NAMES, EXTRA_BEDROOM, REBOOK_WINDOW_DAYS, REBOOK_DISCOUNT_PERCENT, REBOOK_RULE, ONE_OFFER_RULE, tierPrice, rebookPrice, formatPrice } from '../config/pricing';
 import { AREA_PAGES, SERVICE_AREAS_TEXT } from '../config/areas';
 
-const AREA_NAMES = Object.values(AREA_PAGES).map(a => a.name);
-const AREA_LIST = `${AREA_NAMES.slice(0, -1).join(', ')} and ${AREA_NAMES[AREA_NAMES.length - 1]}`;
 // Worked example in the cleaning-fee post: a 2-bed Standard Turnover, in the first area page.
 const EXAMPLE_AREA = AREA_PAGES.stratford.name;
 const EXAMPLE_AREA_PATH = AREA_PAGES.stratford.meta.path;
@@ -43,7 +41,7 @@ export const BLOG_DATE = '2026-10-19';
 export const BLOG_INDEX_META = {
   path: '/blog',
   title: 'Airbnb Hosting Blog: Turnover Cleaning Tips | Airola',
-  description: 'Practical guides for Airbnb and short-let hosts in East London: turnover cleaning costs, checklists, timings, same-day turnovers and photo proof.',
+  description: 'Practical guides for Airbnb and short-let hosts in London: turnover cleaning costs, checklists, timings, same-day turnovers and photo proof.',
 };
 
 // datePublished defaults to BLOG_DATE (the first five posts); later posts pass their own.
@@ -58,8 +56,8 @@ export const BLOG_POSTS: BlogPost[] = [
     page: Page.BLOG_TURNOVER_MEANING,
     slug: 'what-is-an-airbnb-turnover',
     title: 'What is an Airbnb turnover? And what does same-day turnover mean?',
-    metaTitle: 'What Is an Airbnb Turnover? Same-Day Turnover Explained | Airola',
-    description: 'An Airbnb turnover is everything that happens between one guest checking out and the next checking in. What it includes, what same-day turnover means, and how to plan for it.',
+    metaTitle: 'Airbnb Turnover and Same-Day Turnover Meaning | Airola',
+    description: 'What an Airbnb turnover includes, what same-day turnover means and how to plan one between check-out and check-in.',
     datePublished: '2026-12-14',
     intro: [
       "An Airbnb turnover is the work that gets a property ready between one guest checking out and the next guest checking in: cleaning, changing the linen, restocking and checking for damage. A same-day turnover is when both happen on the same day, so all of that has to fit into the hours between check-out and check-in.",
@@ -120,7 +118,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'How Airola handles turnovers',
         blocks: [
-          { type: 'p', text: `Airola does turnover cleaning for Airbnb and short-let hosts in ${SERVICE_AREAS_TEXT}. Every turnover includes a linen change and bed making using your clean linen, a damage and low-stock check, and photo confirmation sent to your WhatsApp when we finish. Same-day cleans are available subject to availability.` },
+          { type: 'p', text: `Airola does turnover cleaning for Airbnb and short-let hosts in East and Central London, including ${SERVICE_AREAS_TEXT}. Every turnover includes a linen change and bed making using your clean linen, a damage and low-stock check, and photo confirmation sent to your WhatsApp when we finish. Same-day cleans are available subject to availability.` },
           { type: 'p', text: "See what is included on our [pricing page](/pricing), or [get your price](/quote) for your property." },
         ],
       },
@@ -241,7 +239,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Know your turnover cost before you set the fee',
         blocks: [
-          { type: 'p', text: `Airola cleans short-lets in ${AREA_LIST}. Your price is confirmed before we clean, so you can set your fee knowing what each turnover costs. You can [get your price in about 60 seconds](/quote) by choosing your bedrooms, package and any add-ons.` },
+          { type: 'p', text: `Airola cleans short-lets in East and Central London, including [Shoreditch](/areas/shoreditch), [Canary Wharf](/areas/canary-wharf) and [Ilford](/areas/ilford). Your price is confirmed before we clean, so you can set your fee knowing what each turnover costs. You can [get your price in about 60 seconds](/quote) by choosing your bedrooms, package and any add-ons.` },
         ],
       },
     ],
@@ -264,7 +262,7 @@ export const BLOG_POSTS: BlogPost[] = [
     dateModified: '2026-12-14',
     intro: [
       "Cleaning is one of the few costs you pay on almost every booking, so it is worth understanding what you are paying for. The price of a turnover clean is not one fixed number across London. It depends on your property, what you want done between guests, and how often you need it.",
-      "This guide explains what usually drives the price, what a fair turnover should include, and exactly what Airola charges for hosts in East London.",
+      "This guide explains what usually drives the price, what a fair turnover should include, and exactly what Airola charges hosts in East and Central London.",
     ],
     sections: [
       {
@@ -338,7 +336,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faq: [
       { q: 'Is a linen change included?', a: 'A linen change and bed making, using your clean linen, are included in both Standard Turnover and Premium Turnover.' },
       { q: 'Do I pay when I request a quote?', a: 'No. There is no payment when you get your price, and your final price is confirmed before we clean.' },
-      { q: 'Which areas do you cover?', a: `We focus on East London, including ${SERVICE_AREAS_TEXT}.` },
+      { q: 'Which areas do you cover?', a: `We cover East and Central London, including ${SERVICE_AREAS_TEXT}.` },
     ],
     related: ['airbnb-cleaning-fee', 'airbnb-turnover-cleaning-checklist'],
   }),
@@ -564,7 +562,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description: 'How to prepare your Airbnb for a same-day turnover: check-out and check-in times, linen, supplies, clear instructions and what to do when plans change.',
     intro: [
       "A same-day turnover is when one guest checks out and the next checks in on the same day. Your cleaner has only the gap between the two to get the property ready, so preparation makes the difference between a calm turnover and a rushed one.",
-      "Here is how to set your property up so same-day turnovers run smoothly, whether you manage one flat in East London or several.",
+      "Here is how to set your property up so same-day turnovers run smoothly, whether you manage one flat in London or several.",
     ],
     sections: [
       {
@@ -626,7 +624,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Booking same-day turnovers with Airola',
         blocks: [
-          { type: 'p', text: "We offer same-day cleans between check-out and check-in, subject to availability, across East London including Stratford, Royal Wharf and Canary Wharf. Each clean ends with photos of every room sent to your WhatsApp, and we flag any damage or low stock we find." },
+          { type: 'p', text: "We offer same-day cleans between check-out and check-in, subject to availability, across East and Central London, including [Stratford](/areas/stratford), [Royal Wharf](/areas/royal-wharf) and [Bethnal Green](/areas/bethnal-green). Each clean ends with photos of every room sent to your WhatsApp, and we flag any damage or low stock we find." },
           { type: 'p', text: `Turnovers start from £${tierPrice('standard')} for a 1-bed. See what each package includes on our [pricing page](/pricing), or [get your price in about 60 seconds](/quote).` },
         ],
       },
